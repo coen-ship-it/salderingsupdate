@@ -10,6 +10,18 @@ assert.equal(invalid.hidden, true);
 assert.equal(refresh(doc, Date.parse('2026-11-20T23:00:00Z')), Infinity);
 assert.equal(valid.hidden, true, 'Hide at the Dutch expiry boundary, not one day later');
 const oldNow = Date.now;
+// Een prijs mag verdwijnen terwijl de gecontroleerde kooproute zichtbaar blijft.
+const price = section('2026-12-01T00:00:00+01:00');
+const offer = section('2026-12-03T00:00:00+01:00');
+const offersDoc = {querySelectorAll:()=>[offer, price]};
+assert.equal(refresh(offersDoc, Date.parse('2026-11-30T22:59:59Z')), Date.parse('2026-11-30T23:00:00Z'));
+assert.equal(price.hidden, false);
+assert.equal(offer.hidden, false);
+assert.equal(refresh(offersDoc, Date.parse('2026-11-30T23:00:00Z')), Date.parse('2026-12-02T23:00:00Z'));
+assert.equal(price.hidden, true);
+assert.equal(offer.hidden, false);
+assert.equal(refresh(offersDoc, Date.parse('2026-12-02T23:00:00Z')), Infinity);
+assert.equal(offer.hidden, true);
 let timer;
 try {
   Date.now = ()=>Date.parse('2026-11-20T22:59:59Z');
