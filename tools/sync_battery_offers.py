@@ -14,9 +14,9 @@ import affiliates
 ROOT = Path(__file__).resolve().parent.parent
 START = "<!-- battery-offers:start -->"
 END = "<!-- battery-offers:end -->"
-UNTIL = "2026-12-03T00:00:00+01:00"
-# Cyber Monday-prijzen verdwijnen eerder dan de opnieuw gecontroleerde kooproutes.
-PRICE_UNTIL = "2026-12-01T00:00:00+01:00"
+UNTIL = "2026-12-05T00:00:00+01:00"
+# Prijs en voorraad worden eerder opnieuw beoordeeld dan de kooproutes.
+PRICE_UNTIL = "2026-12-04T00:00:00+01:00"
 RESOURCES = ('<link rel="stylesheet" href="/assets/battery-offers.css">\n'
              '<script defer src="/assets/battery-offers.js"></script>\n')
 
@@ -33,7 +33,7 @@ def render(slug, compact=False):
              'stroomcontract bij NextEnergy. Vergelijk ook die contractkosten.</p>') if compact else ""
     return f'''{START}
 <section class="battery-deals" id="tijdelijke-batterijprijzen" aria-labelledby="deal-heading" data-offer-until="{UNTIL}" hidden>
-  <p class="deal-label">Actuele batterijacties · gecontroleerd op <time datetime="2026-11-30">30 november 2026</time></p>
+  <p class="deal-label">Actuele batterijacties · gecontroleerd op <time datetime="2026-12-02">2 december 2026</time></p>
   <{tag} id="deal-heading">Vergelijk tijdelijke batterijprijzen</{tag}>
   <p>Een lagere aankoopprijs is geen subsidie of garantie op rendement. Kies eerst de passende opslag en aansluiting. Prijzen hieronder zijn inclusief btw; controleer de actuele totaalprijs en levering bij de aanbieder.</p>
   <div class="deal-list">
@@ -41,8 +41,8 @@ def render(slug, compact=False):
       <{card_tag}>HomeWizard Plug-In Battery</{card_tag}>
       <p class="deal-type">Met stekker · 2,7 kWh</p>
       <div data-offer-until="{PRICE_UNTIL}" hidden>
-        <p class="deal-price">€ 1.075</p>
-        <p>P1-meter € 19,95: samen € 1.094,95 vóór eventuele extra benodigdheden of verzendkosten. Prijs gecontroleerd op 30 november.</p>
+        <p class="deal-price">€ 1.095</p>
+        <p>P1-meter € 24,95: samen € 1.119,95 vóór eventuele extra benodigdheden of verzendkosten. Prijs gecontroleerd op 2 december.</p>
       </div>
       <p>Een geschikte P1-meter is nodig. Controleer de actuele batterijprijs, meter en complete kosten bij HomeWizard.</p>
       <a class="deal-button" href="{url('homewizard', 'bf2026-homewizard')}" target="_blank" rel="sponsored nofollow noopener">Bekijk HomeWizard-prijs →</a>
@@ -50,30 +50,30 @@ def render(slug, compact=False):
     <article class="deal-card">
       <{card_tag}>Zendure SolarFlow 2400 AC+</{card_tag}>
       <p class="deal-type">Ingebouwde opslag · 2,4 kWh</p>
-      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 849</p><p>Cyber Monday-prijs, gecontroleerd op 30 november.</p></div>
+      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 849</p><p>Prijs gecontroleerd op 2 december.</p></div>
       <p>Werkt naast bestaande zonnepanelen. Controleer de meegeleverde meter en de stroomgroep. Uitbreidbaar met passende AB3000L-accu's.</p>
       <p><strong>Code KQ135 geldt niet voor dit model.</strong></p>
       <a class="deal-button" href="{url('zendure_black_friday', 'bf2026-zendure-ac-plus')}" target="_blank" rel="sponsored nofollow noopener">Bekijk Zendure-actie →</a>
     </article>
     <article class="deal-card">
-      <{card_tag}>Zendure 2400 AC + 2× AB3000X</{card_tag}>
-      <p class="deal-type">Modulaire set · 5,76 kWh</p>
-      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 1.209</p><p>Setprijs vóór actiecode, gecontroleerd op 30 november.</p></div>
-      <p>Dit is de set mét twee accu's. Andere serie dan de AC+: let bij uitbreiding op passende modules, meter en aansluiting.</p>
-      <p><strong>Actiecode: <code>KQ135</code></strong> — 8% extra op geselecteerde producten, waaronder de 2400 AC. Controleer de gekozen set en korting bij afrekenen.</p>
-      <a class="deal-button" href="{url('zendure_black_friday', 'bf2026-zendure-ac-set')}" target="_blank" rel="sponsored nofollow noopener">Bekijk set en codevoorwaarden →</a>
+      <{card_tag}>Zendure 2400 AC+ + 1× AB3000L</{card_tag}>
+      <p class="deal-type">Uitbreidbare AC+-set · 5,28 kWh</p>
+      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 1.458</p><p>Setprijs gecontroleerd op 2 december.</p></div>
+      <p>Selecteer de AC+ met één AB3000L: 2,4 kWh ingebouwd plus 2,88 kWh uitbreiding. Dit is een andere serie dan de eerdere 2400 AC met AB3000X, die bij controle uitverkocht was.</p>
+      <p><strong>Let op levering:</strong> de extra AB3000L-module heeft volgens Zendure een verwachte levertijd van 30–35 dagen. Code KQ135 geldt niet voor deze AC+-set.</p>
+      <a class="deal-button" href="{url('zendure_black_friday', 'bf2026-zendure-ac-plus-set')}" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+-sets en levering →</a>
     </article>
     <article class="deal-card">
       <{card_tag}>Meer opslag: Zendure Mix-serie</{card_tag}>
       <p class="deal-type">3000 Mix AC+ of 4000 Mix AC+ · 8 kWh</p>
       <p class="deal-price">Bekijk de actuele setprijs</p>
       <p>Grotere opslag voor bestaande zonnepanelen, met maximaal 3 of 4 kW AC-vermogen. Laat de benodigde groep, bekabeling en aansluiting beoordelen voordat u voor dit vermogen kiest.</p>
-      <p>De actiepagina en seriepagina tonen verschillende prijzen. Vergelijk de gekozen uitvoering en complete kosten bij de aanbieder; we rekenen hier geen vaste korting voor.</p>
+      <p><strong>Actiecode: <code>KQ135</code></strong> — 8% extra op geselecteerde producten, waaronder de 3000 en 4000 Mix AC+. De Mix 4000 Pro is uitgesloten. Controleer de gekozen uitvoering en korting bij afrekenen; we rekenen hier geen vaste setprijs voor.</p>
       <a class="deal-button" href="{url('zendure_black_friday', 'bf2026-zendure-mix')}" target="_blank" rel="sponsored nofollow noopener">Vergelijk Zendure Mix-modellen →</a>
     </article>
   </div>
   <p class="deal-note"><strong>Eneco-stroomklant met zonnepanelen?</strong> Eneco vermeldt de HomeWizard-batterij voor € 995 inclusief verzending en P1-meter, met € 200 klantkorting per batterij (maximaal vier). Het aanbod vereist een Eneco-stroomcontract en eigen zonnepanelen. Vraag de persoonlijke code aan via <a href="https://www.eneco.nl/energieproducten/thuisbatterij-kopen/" target="_blank" rel="noopener">het Eneco-aanbod</a>. Dit is een andere kooproute; stapeling met andere acties en affiliatevergoeding zijn niet bevestigd. Vergelijk bij een overstap ook het energiecontract. Deze stekkerbatterij kan niet meedoen aan Eneco's sturingsdiensten.</p>
-  <p class="deal-note"><strong>Let op de levering van de meter:</strong> Zendure noemt voor de gratis P1 uit de actie een levertijd van 20–30 dagen, mogelijk apart van de batterij. Controleer of uw gekozen set voor dit cadeau in aanmerking komt.</p>
+  <p class="deal-note"><strong>Controleer levering per onderdeel:</strong> Zendure vermeldt voor de AC+-hoofdunit voorraad, voor de P1-meter 7–15 dagen en voor de AB3000L-module 30–35 dagen. Onderdelen kunnen apart komen. Controleer bij uw gekozen set of de meter inbegrepen is; een bestelbare set is niet altijd direct compleet leverbaar.</p>
   <p class="deal-note"><strong>Advertentie:</strong> via deze links kunnen wij bij aankoop een vergoeding ontvangen, zonder meerkosten voor u. KQ135 is volgens de netwerkpromotie actief t/m 7 december 2026; de 2400 AC+, 2400 Pro en Mix 4000 Pro zijn uitgesloten. Voorraad, prijzen en acties kunnen eerder wijzigen. Cadeaus en eventuele installatiekosten zijn niet in de vergelijking meegerekend.</p>
   <p class="deal-note">Prijsbronnen: <a href="https://www.homewizard.com/nl/plug-in-battery/" target="_blank" rel="noopener">HomeWizard batterij</a> · <a href="https://www.homewizard.com/nl/shop/wi-fi-p1-meter/" target="_blank" rel="noopener">P1-meter</a> · <a href="https://www.zendure.nl/pages/black-friday" target="_blank" rel="noopener">Zendure actiepagina</a>. <a href="/thuisbatterijen#batterij-aanbieders">Bekijk ook de verschillen tussen batterijtypen en aanbieders</a>.</p>
 {other}
