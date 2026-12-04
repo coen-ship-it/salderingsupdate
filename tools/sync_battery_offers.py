@@ -14,9 +14,9 @@ import affiliates
 ROOT = Path(__file__).resolve().parent.parent
 START = "<!-- battery-offers:start -->"
 END = "<!-- battery-offers:end -->"
-UNTIL = "2026-12-05T00:00:00+01:00"
+UNTIL = "2026-12-08T00:00:00+01:00"
 # Prijs en voorraad worden eerder opnieuw beoordeeld dan de kooproutes.
-PRICE_UNTIL = "2026-12-04T00:00:00+01:00"
+PRICE_UNTIL = "2026-12-07T00:00:00+01:00"
 RESOURCES = ('<link rel="stylesheet" href="/assets/battery-offers.css">\n'
              '<script defer src="/assets/battery-offers.js"></script>\n')
 
@@ -33,7 +33,7 @@ def render(slug, compact=False):
              'stroomcontract bij NextEnergy. Vergelijk ook die contractkosten.</p>') if compact else ""
     return f'''{START}
 <section class="battery-deals" id="tijdelijke-batterijprijzen" aria-labelledby="deal-heading" data-offer-until="{UNTIL}" hidden>
-  <p class="deal-label">Actuele batterijacties · gecontroleerd op <time datetime="2026-12-02">2 december 2026</time></p>
+  <p class="deal-label">Actuele batterijacties · gecontroleerd op <time datetime="2026-12-04">4 december 2026</time></p>
   <{tag} id="deal-heading">Vergelijk tijdelijke batterijprijzen</{tag}>
   <p>Een lagere aankoopprijs is geen subsidie of garantie op rendement. Kies eerst de passende opslag en aansluiting. Prijzen hieronder zijn inclusief btw; controleer de actuele totaalprijs en levering bij de aanbieder.</p>
   <div class="deal-list">
@@ -42,7 +42,7 @@ def render(slug, compact=False):
       <p class="deal-type">Met stekker · 2,7 kWh</p>
       <div data-offer-until="{PRICE_UNTIL}" hidden>
         <p class="deal-price">€ 1.095</p>
-        <p>P1-meter € 24,95: samen € 1.119,95 vóór eventuele extra benodigdheden of verzendkosten. Prijs gecontroleerd op 2 december.</p>
+        <p>P1-meter € 24,95: samen € 1.119,95 vóór eventuele extra benodigdheden of verzendkosten. Prijs gecontroleerd op 4 december.</p>
       </div>
       <p>Een geschikte P1-meter is nodig. Controleer de actuele batterijprijs, meter en complete kosten bij HomeWizard.</p>
       <a class="deal-button" href="{url('homewizard', 'bf2026-homewizard')}" target="_blank" rel="sponsored nofollow noopener">Bekijk HomeWizard-prijs →</a>
@@ -50,7 +50,7 @@ def render(slug, compact=False):
     <article class="deal-card">
       <{card_tag}>Zendure SolarFlow 2400 AC+</{card_tag}>
       <p class="deal-type">Ingebouwde opslag · 2,4 kWh</p>
-      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 849</p><p>Prijs gecontroleerd op 2 december.</p></div>
+      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 849</p><p>Prijs gecontroleerd op 4 december.</p></div>
       <p>Werkt naast bestaande zonnepanelen. Controleer de meegeleverde meter en de stroomgroep. Uitbreidbaar met passende AB3000L-accu's.</p>
       <p><strong>Code KQ135 geldt niet voor dit model.</strong></p>
       <a class="deal-button" href="{url('zendure_black_friday', 'bf2026-zendure-ac-plus')}" target="_blank" rel="sponsored nofollow noopener">Bekijk Zendure-actie →</a>
@@ -58,8 +58,8 @@ def render(slug, compact=False):
     <article class="deal-card">
       <{card_tag}>Zendure 2400 AC+ + 1× AB3000L</{card_tag}>
       <p class="deal-type">Uitbreidbare AC+-set · 5,28 kWh</p>
-      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 1.458</p><p>Setprijs gecontroleerd op 2 december.</p></div>
-      <p>Selecteer de AC+ met één AB3000L: 2,4 kWh ingebouwd plus 2,88 kWh uitbreiding. Dit is een andere serie dan de eerdere 2400 AC met AB3000X, die bij controle uitverkocht was.</p>
+      <div data-offer-until="{PRICE_UNTIL}" hidden><p class="deal-price">€ 1.458</p><p>Setprijs gecontroleerd op 4 december.</p></div>
+      <p>Selecteer de AC+ met één AB3000L: 2,4 kWh ingebouwd plus 2,88 kWh uitbreiding. Dit is een andere serie dan de 2400 AC met AB3000X.</p>
       <p><strong>Let op levering:</strong> de extra AB3000L-module heeft volgens Zendure een verwachte levertijd van 30–35 dagen. Code KQ135 geldt niet voor deze AC+-set.</p>
       <a class="deal-button" href="{url('zendure_black_friday', 'bf2026-zendure-ac-plus-set')}" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+-sets en levering →</a>
     </article>
