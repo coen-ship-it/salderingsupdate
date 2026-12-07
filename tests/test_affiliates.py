@@ -7,24 +7,79 @@ from tools.upgrade_affiliate_links import rewrite_links
 
 
 class AffiliateLinksTest(unittest.TestCase):
-    def test_black_friday_links_keep_the_promotion_creative_and_tracking(self):
+    def test_expired_coupon_copy_does_not_hide_buy_routes_or_disclosure(self):
+        from html.parser import HTMLParser
+        from tools.sync_battery_offers import render, CODE_UNTIL, PRICE_UNTIL, UNTIL
+
+        class ExpiryParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.coupons = []
+                self.buttons = []
+                self.disclosure = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag not in {'br', 'img', 'input', 'hr', 'meta', 'link'}:
+                    self.stack.append((tag, attrs))
+                if 'deal-button' in attrs.get('class', ''):
+                    self.buttons.append(self.expiries())
+
+            def handle_endtag(self, tag):
+                if self.stack and self.stack[-1][0] == tag:
+                    self.stack.pop()
+
+            def expiries(self):
+                return [a['data-offer-until'] for _, a in self.stack if 'data-offer-until' in a]
+
+            def handle_data(self, data):
+                if 'KQ135' in data:
+                    self.coupons.append(self.expiries())
+                if 'Advertentie:' in data:
+                    self.disclosure.append(self.expiries())
+
+        self.assertLess(CODE_UNTIL, PRICE_UNTIL)
+        self.assertLess(PRICE_UNTIL, UNTIL)
+        for compact in (False, True):
+            parser = ExpiryParser()
+            parser.feed(render('thuisbatterijen', compact))
+            self.assertEqual(len(parser.coupons), 4)
+            for expiries in parser.coupons:
+                self.assertIn(CODE_UNTIL, expiries)
+            self.assertEqual(parser.buttons, [[UNTIL]] * 4)
+            self.assertEqual(parser.disclosure, [[UNTIL]])
+
+    def test_battery_links_keep_product_variants_and_tracking_after_promotion(self):
         from tools.sync_battery_offers import render
         from tools.sync_affiliate_tracking import config
         import re
         from html import unescape
+        expected = {
+            "bf2026-zendure-ac-plus": "products/zendure-solarflow-2400-ac-plus?variant=48055928717567",
+            "bf2026-zendure-ac-plus-set": "products/zendure-solarflow-2400-ac-plus?variant=48055928520959",
+            "bf2026-zendure-mix": "products/solarflow-mix-series",
+        }
         for slug in ("thuisbatterijen", "subsidie-thuisbatterij-2027-overzicht"):
             html = render(slug)
+            found = set()
             for href in re.findall(r'href="([^"]+)"', html):
                 url = urlsplit(unescape(href))
                 if url.netloc != "glp8.net":
                     continue
                 params = parse_qs(url.query)
-                self.assertEqual(params["li"], ["1990714"])
+                self.assertEqual(params["li"], ["1881195"])
+                self.assertEqual(params["si"], ["20779"])
                 self.assertEqual(params["wi"], ["419918"])
-                self.assertTrue(params["ws"][0].startswith(slug + "__bf2026-"))
-                self.assertEqual(params["dl"], ["pages/black-friday"])
+                prefix = slug + "__"
+                self.assertTrue(params["ws"][0].startswith(prefix))
+                placement = params["ws"][0][len(prefix):]
+                self.assertIn(placement, expected)
+                found.add(placement)
+                self.assertEqual(params["dl"], [expected[placement]])
                 self.assertTrue(any(p["host"] == url.netloc and p["campaign"] == params["si"][0]
                                     for p in config()), "New creative must still be measured")
+            self.assertEqual(found, set(expected))
 
     def test_daisycon_keeps_media_campaign_destination_and_subid(self):
         for key in ("homewizard", "zendure", "zendure_balkon", "frank_energie", "nextenergy_batterij"):
