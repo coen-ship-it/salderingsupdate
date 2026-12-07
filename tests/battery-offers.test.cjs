@@ -22,6 +22,19 @@ assert.equal(price.hidden, true);
 assert.equal(offer.hidden, false);
 assert.equal(refresh(offersDoc, Date.parse('2026-12-02T23:00:00Z')), Infinity);
 assert.equal(offer.hidden, true);
+// Een kortingscode vervalt eerst; prijzen en gewone kooplinks blijven bruikbaar.
+const code = section('2026-12-08T00:00:00+01:00');
+const currentPrice = section('2026-12-10T00:00:00+01:00');
+const route = section('2026-12-11T00:00:00+01:00');
+const phasedDoc = {querySelectorAll:()=>[route, currentPrice, code]};
+assert.equal(refresh(phasedDoc, Date.parse('2026-12-07T22:59:59Z')), Date.parse('2026-12-07T23:00:00Z'));
+assert.deepEqual([code.hidden, currentPrice.hidden, route.hidden], [false, false, false]);
+assert.equal(refresh(phasedDoc, Date.parse('2026-12-07T23:00:00Z')), Date.parse('2026-12-09T23:00:00Z'));
+assert.deepEqual([code.hidden, currentPrice.hidden, route.hidden], [true, false, false]);
+assert.equal(refresh(phasedDoc, Date.parse('2026-12-09T23:00:00Z')), Date.parse('2026-12-10T23:00:00Z'));
+assert.deepEqual([code.hidden, currentPrice.hidden, route.hidden], [true, true, false]);
+assert.equal(refresh(phasedDoc, Date.parse('2026-12-10T23:00:00Z')), Infinity);
+assert.equal(route.hidden, true);
 let timer;
 try {
   Date.now = ()=>Date.parse('2026-11-20T22:59:59Z');
