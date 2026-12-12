@@ -9,13 +9,14 @@ from tools.upgrade_affiliate_links import rewrite_links
 class AffiliateLinksTest(unittest.TestCase):
     def test_expired_coupon_copy_does_not_hide_buy_routes_or_disclosure(self):
         from html.parser import HTMLParser
-        from tools.sync_battery_offers import render, CODE_UNTIL, PRICE_UNTIL, UNTIL
+        from tools.sync_battery_offers import render, CODE_UNTIL, STREAM_CODE_UNTIL, PRICE_UNTIL, UNTIL
 
         class ExpiryParser(HTMLParser):
             def __init__(self):
                 super().__init__()
                 self.stack = []
                 self.coupons = []
+                self.stream_coupons = []
                 self.buttons = []
                 self.disclosure = []
 
@@ -36,10 +37,11 @@ class AffiliateLinksTest(unittest.TestCase):
             def handle_data(self, data):
                 if 'KQ135' in data:
                     self.coupons.append(self.expiries())
+                if 'AFFSTREAM5%' in data:
+                    self.stream_coupons.append(self.expiries())
                 if 'Advertentie:' in data:
                     self.disclosure.append(self.expiries())
 
-        self.assertLess(CODE_UNTIL, PRICE_UNTIL)
         self.assertLess(PRICE_UNTIL, UNTIL)
         for compact in (False, True):
             parser = ExpiryParser()
@@ -47,7 +49,9 @@ class AffiliateLinksTest(unittest.TestCase):
             self.assertEqual(len(parser.coupons), 4)
             for expiries in parser.coupons:
                 self.assertIn(CODE_UNTIL, expiries)
-            self.assertEqual(parser.buttons, [[UNTIL]] * 4)
+                self.assertIn(UNTIL, expiries, 'Review horizon also hides a longer-running coupon')
+            self.assertEqual(parser.stream_coupons, [[UNTIL, STREAM_CODE_UNTIL]])
+            self.assertEqual(parser.buttons, [[UNTIL]] * 5)
             self.assertEqual(parser.disclosure, [[UNTIL]])
 
     def test_battery_links_keep_product_variants_and_tracking_after_promotion(self):
