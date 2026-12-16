@@ -6,7 +6,7 @@
   }
 
   function trackCalculator(win, name) {
-    if (!isProduction(win) || !["home", "impact-detail"].includes(name) || typeof win.gtag !== "function") return false;
+    if (!isProduction(win) || !["home", "impact-detail", "flevoland"].includes(name) || typeof win.gtag !== "function") return false;
     var measured = win.__salderingsCalculators || {};
     if (measured[name]) return false;
     try {

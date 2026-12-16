@@ -25,3 +25,4 @@ jobs:
       - run: node tests/impact.test.cjs
       - run: node tests/impact-ui.test.cjs
       - run: node tests/battery-offers.test.cjs
+      - run: node tests/flevoland.test.cjs

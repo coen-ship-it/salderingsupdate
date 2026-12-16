@@ -9,7 +9,7 @@ from tools.upgrade_affiliate_links import rewrite_links
 class AffiliateLinksTest(unittest.TestCase):
     def test_expired_coupon_copy_does_not_hide_buy_routes_or_disclosure(self):
         from html.parser import HTMLParser
-        from tools.sync_battery_offers import render, CODE_UNTIL, STREAM_CODE_UNTIL, PRICE_UNTIL, UNTIL
+        from tools.sync_battery_offers import render, CODE_UNTIL, STREAM_CODE_UNTIL, PRICE_UNTIL
 
         class ExpiryParser(HTMLParser):
             def __init__(self):
@@ -17,6 +17,7 @@ class AffiliateLinksTest(unittest.TestCase):
                 self.stack = []
                 self.coupons = []
                 self.stream_coupons = []
+                self.prices = []
                 self.buttons = []
                 self.disclosure = []
 
@@ -39,20 +40,28 @@ class AffiliateLinksTest(unittest.TestCase):
                     self.coupons.append(self.expiries())
                 if 'AFFSTREAM5%' in data:
                     self.stream_coupons.append(self.expiries())
+                if '€' in data:
+                    self.prices.append(self.expiries())
                 if 'Advertentie:' in data:
                     self.disclosure.append(self.expiries())
 
-        self.assertLess(PRICE_UNTIL, UNTIL)
         for compact in (False, True):
             parser = ExpiryParser()
             parser.feed(render('thuisbatterijen', compact))
-            self.assertEqual(len(parser.coupons), 4)
-            for expiries in parser.coupons:
-                self.assertIn(CODE_UNTIL, expiries)
-                self.assertIn(UNTIL, expiries, 'Review horizon also hides a longer-running coupon')
-            self.assertEqual(parser.stream_coupons, [[UNTIL, STREAM_CODE_UNTIL]])
-            self.assertEqual(parser.buttons, [[UNTIL]] * 5)
-            self.assertEqual(parser.disclosure, [[UNTIL]])
+            self.assertEqual(parser.coupons, [[CODE_UNTIL]])
+            self.assertEqual(parser.stream_coupons, [[STREAM_CODE_UNTIL]])
+            self.assertEqual(parser.buttons, [[]] * 5)
+            self.assertEqual(parser.disclosure, [[]])
+            self.assertGreaterEqual(len(parser.prices), 6)
+            for expiries in parser.prices:
+                self.assertEqual(expiries, [PRICE_UNTIL])
+
+    def test_nextenergy_uses_direct_links_only(self):
+        for page in ("thuisbatterijen.html", "articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht.html"):
+            html = (Path(__file__).resolve().parents[1] / page).read_text(encoding="utf-8")
+            self.assertIn('href="https://www.nextenergy.nl/smart-home/plug-in-batterij-kopen"', html)
+            self.assertNotIn("partners.nextenergy.nl", html)
+            self.assertNotIn("si=17689", html)
 
     def test_battery_links_keep_product_variants_and_tracking_after_promotion(self):
         from tools.sync_battery_offers import render
@@ -86,7 +95,7 @@ class AffiliateLinksTest(unittest.TestCase):
             self.assertEqual(found, set(expected))
 
     def test_daisycon_keeps_media_campaign_destination_and_subid(self):
-        for key in ("homewizard", "zendure", "zendure_balkon", "frank_energie", "nextenergy_batterij"):
+        for key in ("homewizard", "zendure", "zendure_balkon", "frank_energie"):
             with self.subTest(partner=key):
                 partner = affiliates.PARTNERS[key]
                 result = urlsplit(affiliates.link(key, "batterij", "keuze"))

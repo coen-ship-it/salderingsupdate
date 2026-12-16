@@ -14,19 +14,19 @@
       }
     </script>
     <title>Salderingsregeling 2027: laatste nieuws en wat het u kost</title>
-    <meta name="description" content="De salderingsregeling stopt op 1 januari 2027 — geen afbouw, maar een harde stop. Actueel nieuws, wat het u per jaar kost en wat u nu nog kunt regelen.">
+    <meta name="description" content="Vanaf 1 januari 2027 vervalt salderen. Bereken het verschil op uw jaarrekening en vergelijk energiecontracten, terugleverkosten en thuisbatterijen.">
     <meta name="robots" content="index, follow">
     <meta name="83ea250f7440b61" content="50e3b7bf53a9c4e1f9669d14112c4cfb" />
     <link rel="canonical" href="https://salderingsupdate.nl/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://salderingsupdate.nl/">
     <meta property="og:title" content="Salderingsregeling 2027: laatste nieuws en wat het u kost">
-    <meta property="og:description" content="De salderingsregeling stopt op 1 januari 2027 — geen afbouw, maar een harde stop. Actueel nieuws, wat het u per jaar kost en wat u nu nog kunt regelen.">
+    <meta property="og:description" content="Vanaf 1 januari 2027 vervalt salderen. Bereken het verschil op uw jaarrekening en vergelijk energiecontracten, terugleverkosten en thuisbatterijen.">
     <meta property="og:site_name" content="SalderingsUpdate.nl">
     <meta property="og:image" content="https://salderingsupdate.nl/og-image.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Salderingsregeling 2027: laatste nieuws en wat het u kost">
-    <meta name="twitter:description" content="De salderingsregeling stopt op 1 januari 2027 — geen afbouw, maar een harde stop. Actueel nieuws, wat het u per jaar kost en wat u nu nog kunt regelen.">
+    <meta name="twitter:description" content="Vanaf 1 januari 2027 vervalt salderen. Bereken het verschil op uw jaarrekening en vergelijk energiecontracten, terugleverkosten en thuisbatterijen.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
     <style>
@@ -41,11 +41,6 @@
         .fade-2{animation:fadeUp .6s .12s ease both}
         .fade-3{animation:fadeUp .6s .24s ease both}
         .fade-4{animation:fadeUp .6s .36s ease both}
-
-        /* BREAKING */
-        .breaking{background:var(--danger);color:var(--white);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 0;text-align:center;animation:slideDown .4s ease both}
-        .breaking-inner{display:flex;align-items:center;justify-content:center;gap:1rem;max-width:1200px;margin:0 auto;padding:0 1.5rem}
-        .breaking-label{background:var(--white);color:var(--danger);padding:2px 8px;border-radius:2px;font-size:.7rem;font-weight:700;letter-spacing:.1em;flex-shrink:0}
 
         /* MASTHEAD */
         .masthead{background:var(--white);border-bottom:3px solid var(--black);padding:0 1.5rem;animation:slideDown .5s .05s ease both}
@@ -62,18 +57,6 @@
         .nav-inner a{color:rgba(255,255,255,.75);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;transition:color .15s,background .15s;display:block}
         .nav-inner a:hover,.nav-inner a.active{color:var(--white);background:rgba(255,255,255,.08)}
         .nav-inner a.active{border-bottom:2px solid var(--sun)}
-
-        /* COUNTDOWN */
-        .countdown-strip{background:var(--sun-bg);border-bottom:1px solid var(--rule);padding:14px 1.5rem}
-        .countdown-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-        .countdown-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
-        .countdown-units{display:flex;align-items:baseline;gap:1.5rem}
-        .countdown-unit{text-align:center;line-height:1}
-        .countdown-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--sun);display:block;letter-spacing:-.04em}
-        .countdown-sub{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-top:2px}
-        .countdown-sep{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--rule);margin-bottom:8px}
-        .countdown-target{margin-left:auto;font-size:.78rem;color:var(--mid)}
-        .countdown-target strong{color:var(--danger)}
 
         /* LAYOUT */
         .page-wrap{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
@@ -169,8 +152,6 @@
             .content-grid{grid-template-columns:1fr}
             .masthead-inner{grid-template-columns:1fr;text-align:center}
             .masthead-date{display:none}
-            .countdown-units{gap:1rem}
-            .countdown-num{font-size:1.5rem}
         }
         @media(max-width:600px){
             .stream-article{grid-template-columns:1fr}
@@ -190,32 +171,9 @@
         .cta-secondary{border:2px solid var(--black);color:var(--black);padding:10px 22px;font-size:.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;transition:all .15s}
         .cta-secondary:hover{background:var(--black);color:var(--white)}
 
-        /* EERST UW SITUATIE KIEZEN */
-        .home-intro{max-width:1200px;margin:0 auto;padding:2.25rem 1.5rem}
-        .home-kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:700}
-        .home-intro h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);line-height:1.15;letter-spacing:-.03em;max-width:850px;margin:.5rem 0 .85rem}
-        .home-intro>p{max-width:80ch;color:var(--mid);font-size:1rem}
-        .home-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
-        .home-route{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--sun);padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem}
-        .home-route h2{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1.25}
-        .home-route p{font-size:.85rem;color:var(--mid);flex:1}
-        .home-route span{font-size:.8rem;font-weight:700;color:var(--green);margin-top:.3rem}
-        .home-route:hover{border-color:var(--green)}
-        .home-route:focus-visible{outline:3px solid var(--green);outline-offset:4px}
-        .home-intro .home-update{font-size:.78rem;margin-top:1rem}
-        .home-update a,.uitleg-source a,.calc-sub a{text-decoration:underline;text-underline-offset:3px}
+        .uitleg-source a,.calc-sub a{text-decoration:underline;text-underline-offset:3px}
         .uitleg-source{font-size:.8rem;color:var(--mid);text-align:center;margin:1rem auto 0;max-width:85ch}
-        @media(max-width:700px){.home-routes{grid-template-columns:1fr}.home-intro{padding:1.5rem}.home-route{padding:.9rem 1rem}.site-hero-ctas{flex-direction:column;align-items:center}}
-        @media(max-width:600px){
-          .breaking{display:none}
-          .countdown-strip{padding:.7rem 1.5rem}
-          .countdown-inner{gap:1rem;flex-wrap:nowrap}
-          .countdown-units{gap:0}
-          .countdown-units .countdown-unit:not(:first-child),.countdown-sep,.countdown-target{display:none}
-          .countdown-unit{display:flex;align-items:baseline;gap:.4rem}
-          .countdown-num{font-size:1.5rem}
-          .countdown-sub{margin:0}
-        }
+        @media(max-width:700px){.site-hero-ctas{flex-direction:column;align-items:center}}
 
         /* OVER ONS */
         .over-ons{background:var(--ink);color:rgba(255,255,255,.75);padding:2.5rem 1.5rem}
@@ -336,27 +294,22 @@
 </script>
 <script defer src="/assets/affiliate-config.js"></script>
 <script defer src="/assets/affiliate-tracking.js"></script>
+<link rel="stylesheet" href="/assets/wegwijzer.css">
+<link rel="stylesheet" href="/assets/start.css">
 </head>
 <body>
 
-    <div class="breaking">
-        <div class="breaking-inner">
-            <span class="breaking-label">Let op</span>
-            Salderingsregeling stopt op 1 januari 2027 geen afbouw, maar een harde stop
-        </div>
-    </div>
-
     <header class="masthead">
         <div class="masthead-inner">
-            <div class="masthead-date" id="today-date">Donderdag 26 maart 2026</div>
+            <div class="masthead-date" id="today-date"></div>
             <div class="masthead-logo">
-                <a href="/" class="logo-wordmark">Saldering<span>Update</span></a>
-                <span class="logo-tagline">Actueel nieuws voor zonnepaneel-eigenaren</span>
+                <a href="/" class="logo-wordmark">Salderings<span>Update</span></a>
+                <span class="logo-tagline">Nieuws en advies over zonnestroom</span>
             </div>
         </div>
     </header>
 
-    <nav class="nav-bar">
+    <nav class="nav-bar" aria-label="Hoofdnavigatie">
         <div class="nav-inner">
             <a href="/nieuws">Nieuws</a>
             <a href="/regelgeving">Regelgeving</a>
@@ -368,68 +321,50 @@
         </div>
     </nav>
 
-    <div class="countdown-strip">
-        <div class="countdown-inner">
-            <div class="countdown-label">Tijd tot harde stop</div>
-            <div class="countdown-units">
-                <div class="countdown-unit"><span class="countdown-num" id="cd-days">—</span><span class="countdown-sub">dagen</span></div>
-                <div class="countdown-sep">:</div>
-                <div class="countdown-unit"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-sub">uren</span></div>
-                <div class="countdown-sep">:</div>
-                <div class="countdown-unit"><span class="countdown-num" id="cd-mins">—</span><span class="countdown-sub">minuten</span></div>
-            </div>
-            <div class="countdown-target">Deadline: <strong>1 januari 2027</strong> · geen overgangsperiode · <span id="cd-context"></span></div>
-        </div>
-    </div>
-
     <main id="hoofdinhoud">
-    <section class="home-intro" aria-labelledby="home-title">
-        <span class="home-kicker">Zonnepanelen na 2026</span>
-        <h1 id="home-title">De salderingsregeling stopt in 2027. Wat kunt u doen?</h1>
-        <p>Vanaf 1 januari 2027 krijgt u een vergoeding voor teruggeleverde stroom, maar kunt u die niet meer wegstrepen tegen uw stroomafname. Vergelijk uw contract en bekijk wat eigen gebruik of opslag voor u betekent.</p>
-        <nav class="home-routes" aria-label="Kies uw vervolgstap">
-            <a class="home-route" href="/contracten">
-                <h2>Energiecontract vergelijken</h2>
-                <p>Bekijk vaste en dynamische contracten, terugleverkosten en de totale jaarprijs.</p>
-                <span>Vergelijk contracten &rarr;</span>
-            </a>
-            <a class="home-route" href="/thuisbatterijen">
-                <h2>Thuisbatterij kiezen</h2>
-                <p>Vergelijk stekkerbatterijen en vaste opslag. Controleer aansluiting en complete kosten.</p>
-                <span>Bekijk batterijopties &rarr;</span>
-            </a>
-            <a class="home-route" href="#calculator">
-                <h2>Uw verschil berekenen</h2>
-                <p>Begin met een snelle schatting of reken verder met uw eigen jaargegevens.</p>
-                <span>Naar de rekentool &rarr;</span>
-            </a>
-        </nav>
-        <p class="home-update">Uitleg gecontroleerd op 6 november 2026. <a href="/nieuws">Nieuws en updates</a> &middot; <a href="/subsidies">Subsidies en btw</a> &middot; <a href="/terugleverkosten">Terugleverkosten uitgelegd</a></p>
+    <section class="sun-home" aria-labelledby="home-title">
+      <div class="sun-cover">
+        <div>
+          <p class="sun-date">Einde salderingsregeling · 1 januari 2027</p>
+          <h1 id="home-title">Wat verandert er voor uw zonnestroom?</h1>
+          <p>Vanaf 2027 kunt u teruggeleverde stroom niet meer wegstrepen tegen stroom die u afneemt. U krijgt er wel een vergoeding voor. Wat scheelt dat op uw jaarrekening?</p>
+          <div class="sun-actions">
+            <a href="#calculator">Bereken uw verschil <span aria-hidden="true">↓</span></a>
+            <a href="/contracten">Vergelijk contracten <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img src="/assets/zonnedak.svg" width="600" height="394" alt="" fetchpriority="high">
+      </div>
+      <nav class="sun-routes" aria-label="Meer over uw zonnestroom">
+        <a href="/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht#flevoland"><small>Subsidie in Flevoland</small>Check uw offerte <span aria-hidden="true">→</span></a>
+        <a href="/thuisbatterijen#tijdelijke-batterijprijzen"><small>Thuisbatterijen</small>Vergelijk vijf modellen <span aria-hidden="true">→</span></a>
+        <a href="/terugleverkosten"><small>Terugleverkosten</small>Wat betaalt u per kWh? <span aria-hidden="true">→</span></a>
+      </nav>
     </section>
 
     <!-- ═══ SNELLE REKENTOOL ═══ -->
     <section class="calc-hero" id="calculator" aria-labelledby="calculator-title">
       <div class="calc-hero-inner">
-        <span class="calc-kicker">Persoonlijke berekening</span>
-        <h2 class="calc-h2" id="calculator-title">Wat scheelt het stoppen met salderen voor u?</h2>
+        <span class="calc-kicker">Snelle rekentool</span>
+        <h2 class="calc-h2" id="calculator-title">Hoeveel scheelt salderen per jaar?</h2>
         <p class="calc-sub">Kies uw aantal panelen voor een schatting, zonder e-mailadres. Of <a href="/articles/2026-04-09-impact-saldering-berekenen-hoeveel-verlies-ik">reken met uw eigen verbruik en vergoedingen</a>.</p>
 
         <div class="calc-card">
           <!-- Stap 1: Aantal panelen -->
           <div class="calc-step">
-            <span class="calc-step-label">Stap 1 — Hoeveel zonnepanelen heeft u?</span>
-            <div class="panel-btns" id="panel-btns">
-              <button class="panel-btn" data-panels="4">4</button>
-              <button class="panel-btn" data-panels="6">6</button>
-              <button class="panel-btn" data-panels="8">8</button>
-              <button class="panel-btn" data-panels="10">10</button>
-              <button class="panel-btn" data-panels="12">12</button>
-              <button class="panel-btn" data-panels="16">16</button>
+            <span class="calc-step-label">Hoeveel zonnepanelen heeft u?</span>
+            <div class="panel-btns" id="panel-btns" role="group" aria-label="Aantal zonnepanelen">
+              <button class="panel-btn" aria-pressed="false" data-panels="4">4</button>
+              <button class="panel-btn" aria-pressed="false" data-panels="6">6</button>
+              <button class="panel-btn" aria-pressed="false" data-panels="8">8</button>
+              <button class="panel-btn" aria-pressed="false" data-panels="10">10</button>
+              <button class="panel-btn" aria-pressed="false" data-panels="12">12</button>
+              <button class="panel-btn" aria-pressed="false" data-panels="16">16</button>
             </div>
-            <p class="panel-sub">Kijk voor het aantal panelen in uw omvormer-app of aankoopfactuur. Staat uw aantal er niet bij? Gebruik de uitgebreide rekentool hierboven.</p>
-            <button class="verfijn-toggle" id="verfijn-toggle">Verfijn berekening (tarief) ▼</button>
+            <p class="panel-sub">Staat uw aantal er niet bij? Gebruik dan de uitgebreide rekentool hierboven.</p>
+            <button class="verfijn-toggle" id="verfijn-toggle" aria-expanded="false" aria-controls="verfijn-section">Verfijn berekening (tarief) ▼</button>
             <div class="verfijn-section" id="verfijn-section">
-              <span class="calc-step-label">Huidig stroomtarief (incl. energiebelasting)</span>
+              <label class="calc-step-label" for="tarief-slider">Stroomtarief per kWh inclusief energiebelasting</label>
               <div class="tarief-row">
                 <input type="range" class="tarief-slider" id="tarief-slider" min="0.18" max="0.45" step="0.01" value="0.30">
                 <span class="tarief-val" id="tarief-val">€0,30</span>
@@ -440,7 +375,7 @@
 
           <!-- Resultaat (hidden tot keuze) -->
           <div class="calc-result" id="calc-result">
-            <div class="result-loss-wrap">
+            <div class="result-loss-wrap" role="status" aria-atomic="true">
               <span class="result-loss" id="result-loss-val">€0</span>
               <span class="result-loss-label">geschat verschil per jaar door het stoppen met salderen</span>
             </div>
@@ -450,7 +385,7 @@
                 <span class="result-cell-val" id="result-terug">—</span>
               </div>
               <div class="result-cell">
-                <span class="result-cell-label">Huidig voordeel</span>
+                <span class="result-cell-label">Met salderen</span>
                 <span class="result-cell-val" id="result-huidig">—</span>
               </div>
               <div class="result-cell">
@@ -464,9 +399,9 @@
               <div class="result-rec-text" id="rec-text">—</div>
               <div class="rec-btns" id="rec-btns"></div>
               <div class="rec-aff-block" id="rec-aff-block" style="display:none">
-                <div class="rec-aff-label">Vergelijk met uw jaargegevens</div>
+                <div class="rec-aff-label">Advertentie · Vergelijk met uw jaargegevens</div>
                 <div class="rec-aff-btns" id="rec-affs"></div>
-                <p class="panel-sub">Advertentie: bij een overstap kunnen wij een vergoeding ontvangen. Het berekende verschil is geen beloofde overstapbesparing.</p>
+                <p class="panel-sub">Bij een overstap kunnen wij een vergoeding ontvangen. Hoeveel u bespaart, hangt af van uw contract en uw verbruik.</p>
               </div>
             </div>
             <p class="calc-disclaimer">Rekenaannames: 400 Wp per paneel, 875 vollasturen, 55% teruglevering en voldoende stroomafname om dit in 2026 te salderen. €0,09/kWh is een voorbeeldvergoeding vanaf 2027, geen vastgesteld tarief. Terugleverkosten, vaste kosten en tariefwijzigingen zijn niet meegerekend.</p>
@@ -585,7 +520,7 @@
                 <a href="/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht" class="side-article">
                     <span class="side-cat">Subsidie</span>
                     <h3>Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf</h3>
-                    <span class="side-date">Bijgewerkt op <time datetime="2026-11-10">10 november 2026</time></span>
+                    <span class="side-date">Bijgewerkt op <time datetime="2026-12-16">16 december 2026</time></span>
                 </a>
                 <a href="/articles/2026-03-10-thuisbatterij-kosten-merken-terugverdientijd" class="side-article">
                     <span class="side-cat">Batterijen</span>
@@ -623,9 +558,9 @@
                     <div class="stream-content">
                         <span class="stream-cat subsidie">Subsidies</span>
                         <h3><a href="/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht" style="color:inherit;text-decoration:none;">Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf</a></h3>
-                        <p class="stream-excerpt">Geen ISDE voor thuisbatterijen. Lees het verschil tussen subsidie, btw-teruggaaf en de nieuwe netvergoeding; vergelijk actuele aankoopacties en contractvoorwaarden.</p>
+                        <p class="stream-excerpt">Geen ISDE voor thuisbatterijen. Flevoland opent op 12 januari 2027 om 09.00 uur. Bereken uw mogelijke subsidie tot € 1.250 en bekijk de btw-regels.</p>
                     </div>
-                    <div class="stream-date" style="writing-mode:horizontal-tb;transform:none;white-space:normal;max-width:130px;">Bijgewerkt op <time datetime="2026-12-07">7 december 2026</time></div>
+                    <div class="stream-date" style="writing-mode:horizontal-tb;transform:none;white-space:normal;max-width:130px;">Bijgewerkt op <time datetime="2026-12-16">16 december 2026</time></div>
                 </article>
 
 
@@ -809,7 +744,7 @@
 
     <footer>
         <div class="footer-inner">
-            <div class="footer-logo">Saldering<span>Update</span>.nl</div>
+            <div class="footer-logo">Salderings<span>Update</span>.nl</div>
             <div class="footer-text">Geen financieel advies · raadpleeg altijd uw installateur of energieleverancier</div>
             <div class="footer-links">
                 <a href="/privacy">Privacy</a>
@@ -825,27 +760,6 @@
         document.getElementById('today-date').textContent = d.toLocaleDateString('nl-NL', options)
             .replace(/^\w/, c => c.toUpperCase());
 
-        function updateCountdown(){
-            const diff = new Date('2027-01-01T00:00:00') - new Date();
-            if(diff <= 0){
-                ['cd-days','cd-hours','cd-mins'].forEach(id => document.getElementById(id).textContent = '0');
-                return;
-            }
-            document.getElementById('cd-days').textContent = Math.floor(diff/86400000).toLocaleString('nl-NL');
-            document.getElementById('cd-hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
-            document.getElementById('cd-mins').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
-        }
-        updateCountdown();
-        setInterval(updateCountdown, 30000);
-
-        // Countdown context zin
-        const ctxEl = document.getElementById('cd-context');
-        if(ctxEl){
-            const daysLeft = Math.floor((new Date('2027-01-01T00:00:00') - new Date()) / 86400000);
-            if(daysLeft > 0) ctxEl.textContent = 'Nog ' + daysLeft.toLocaleString('nl-NL') + ' dagen om u voor te bereiden';
-        }
-
-        // ──────────────────────────────────────────────
         // IMPACT CALCULATOR
         // ──────────────────────────────────────────────
         (function(){
@@ -924,8 +838,9 @@
           // Panel button clicks
           document.querySelectorAll('.panel-btn').forEach(function(btn){
             btn.addEventListener('click', function(){
-              document.querySelectorAll('.panel-btn').forEach(function(b){ b.classList.remove('active'); });
+              document.querySelectorAll('.panel-btn').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
               this.classList.add('active');
+              this.setAttribute('aria-pressed', 'true');
               selectedPanels = parseInt(this.getAttribute('data-panels'));
               render();
             });
@@ -949,6 +864,7 @@
             toggle.addEventListener('click', function(){
               var open = verfijn.style.display === 'block';
               verfijn.style.display = open ? 'none' : 'block';
+              this.setAttribute('aria-expanded', String(!open));
               this.textContent = open ? 'Verfijn berekening (tarief) ▼' : 'Minder opties ▲';
             });
           }

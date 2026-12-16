@@ -1,12 +1,13 @@
 # salderingsupdate.nl
 
-Tijdelijke batterijaanbiedingen op de batterijhub en subsidiepagina worden samen
-bijgewerkt met `python tools/sync_battery_offers.py`. Controleer eerst prijzen bij
-de aanbieder en codevoorwaarden in het netwerk. Verleng `UNTIL` uitsluitend na
-hercontrole. De prijsblokken blijven zonder JavaScript verborgen en verdwijnen
-automatisch op de hercontrolegrens, ook op een al geopende pagina. Dit is geen
-belofte over de einddatum van de aanbieding. De oorspronkelijke publicatie- en
-redactiedatums van het subsidieartikel blijven apart van de prijscontroledatum.
+Werk de modelvergelijking op de batterij- en subsidiepagina tegelijk bij met
+`python tools/sync_battery_offers.py`. Controleer prijzen en levering bij de
+aanbieder en de codevoorwaarden in het netwerk. Pas daarna de bedragen, de
+zichtbare controledatum en de bijbehorende termijnen aan. `PRICE_UNTIL` bepaalt
+wanneer prijzen en levertermijnen verdwijnen. Voor de kortingscodes gelden
+`CODE_UNTIL` en `STREAM_CODE_UNTIL`. Tijdelijke informatie blijft zonder JavaScript
+verborgen. De modellen, links en reclamevermelding blijven beschikbaar.
+Houd de publicatie-, redactie- en prijscontroledatum apart.
 
 Statische nieuwssite voor zonnepaneel-eigenaren over het einde van de Nederlandse
 salderingsregeling (1 januari 2027). Artikelen worden gegenereerd via een Python-agent

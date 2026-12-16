@@ -9,7 +9,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-YVNKE5E8EF');
+      if (['salderingsupdate.nl', 'www.salderingsupdate.nl'].includes(window.location.hostname)) {
+        gtag('config', 'G-YVNKE5E8EF');
+      }
     </script>
 <title>Thuisbatterij vergelijken: stekker, modulair of vast</title>
 <meta name="description" content="Vergelijk HomeWizard, Zendure en EcoFlow. Stekkerbatterij of vaste thuisopslag? Met verschillen in aansluiting, capaciteit en betaalmethoden.">
@@ -197,29 +199,23 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
 <script defer src="/assets/affiliate-tracking.js"></script>
 <link rel="stylesheet" href="/assets/battery-offers.css">
 <script defer src="/assets/battery-offers.js"></script>
+<link rel="stylesheet" href="/assets/wegwijzer.css">
 </head>
 <body>
-
-<div class="breaking">
-  <div class="breaking-inner">
-    <span class="breaking-label">Let op</span>
-    Salderingsregeling stopt op 1 januari 2027 geen afbouw, maar een harde stop
-  </div>
-</div>
 
 <header class="masthead">
   <div class="masthead-inner">
     <div class="masthead-date" id="today-date"></div>
     <div class="masthead-logo">
       <a href="/">
-        <span class="logo-wordmark">Saldering<span class="logo-sun">Update</span></span>
-        <span class="logo-tagline">Actueel nieuws voor zonnepaneel-eigenaren</span>
+        <span class="logo-wordmark">Salderings<span class="logo-sun">Update</span></span>
+        <span class="logo-tagline">Nieuws en advies over zonnestroom</span>
       </a>
     </div>
   </div>
 </header>
 
-<nav class="nav-bar">
+<nav class="nav-bar" aria-label="Hoofdnavigatie">
   <div class="nav-inner">
     <a href="/nieuws">Nieuws</a>
     <a href="/regelgeving">Regelgeving</a>
@@ -244,11 +240,11 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
     <main>
 
       <section class="battery-guide" aria-labelledby="battery-choice">
-        <p class="battery-updated">Bijgewerkt op <time datetime="2026-12-07">7 december 2026</time>: nieuws over energiebelasting toegevoegd en batterijprijzen, levering en campagnevoorwaarden opnieuw gecontroleerd.</p>
+        <p class="battery-updated">Bijgewerkt op <time datetime="2026-12-16">16 december 2026</time> · Modellen, prijzen en voorwaarden gecontroleerd.</p>
         <h2 id="battery-choice">Stekkerbatterij of vaste installatie?</h2>
         <p>Het verschil zit in de aansluiting en het vermogen. <strong>Modulair</strong> betekent alleen dat u accu's kunt toevoegen: zowel een stekkerbatterij als een vaste thuisbatterij kan modulair zijn.</p>
         <nav class="battery-jumps" aria-label="Batterijtypen">
-          <a href="#tijdelijke-batterijprijzen" data-offer-until="2026-12-20T00:00:00+01:00" hidden>Actuele aanbiedingen</a><a href="#stekker">Met stekker</a><a href="#modulair">Uitbreidbare sets</a><a href="#vast">Vaste installatie</a><a href="#batterijnieuws">Nieuws en vergoedingen</a>
+          <a href="#tijdelijke-batterijprijzen">Vergelijk modellen</a><a href="#stekker">Met stekker</a><a href="#modulair">Uitbreidbare sets</a><a href="#vast">Vaste installatie</a><a href="#batterijnieuws">Nieuws en vergoedingen</a>
         </nav>
         <div class="battery-types">
           <section id="stekker"><span class="battery-number">01</span><h3>Plug-and-play</h3><p>Voor een deel van uw avondverbruik en bestaand zonnestroomoverschot. Een energiemeter stuurt laden en ontladen. Een stekker betekent niet dat elk stopcontact of elke stroomgroep geschikt is.</p><a href="#batterij-aanbieders">Vergelijk stekkerbatterijen &rarr;</a></section>
@@ -258,65 +254,80 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
         <div class="battery-safety"><strong>Eerst de aansluiting controleren.</strong> Fabrikanten noemen vaak 800 W netvoeding voor een gedeelde groep. Dat is geen algemene veiligheidsgarantie. <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/" target="_blank" rel="noopener">Milieu Centraal</a> wijst op overbelasting en adviseert een aparte groep. Laat bij twijfel een elektricien meekijken; gebruik de installatiehandleiding voor uw model en registreer netgekoppelde opslag op <a href="https://www.energieleveren.nl/" target="_blank" rel="noopener">energieleveren.nl</a>.</div>
       </section>
       <!-- battery-offers:start -->
-<section class="battery-deals" id="tijdelijke-batterijprijzen" aria-labelledby="deal-heading" data-offer-until="2026-12-20T00:00:00+01:00" hidden>
-  <p class="deal-label">Prijzen en netwerkacties · gecontroleerd op <time datetime="2026-12-12">12 december 2026</time></p>
-  <h2 id="deal-heading">Batterijprijzen en kerstacties vergelijken</h2>
-  <p>Een lagere aankoopprijs is geen subsidie of garantie op rendement. Kies eerst de passende opslag en aansluiting. Prijzen hieronder zijn inclusief btw; controleer de actuele totaalprijs en levering bij de aanbieder.</p>
+<section class="battery-deals" id="tijdelijke-batterijprijzen" aria-labelledby="deal-heading">
+  <h2 id="deal-heading">Vijf thuisbatterijen naast elkaar</h2>
+  <p>Levert u overdag 6 kWh terug en verbruikt u daarna 3 kWh? Dan kunt u die avond hooguit 3 kWh uit een batterij benutten. Bekijk dit voor meerdere dagen en seizoenen.</p>
+  <p class="deal-note"><strong>Advertentie:</strong> via de knoppen naar Zendure, HomeWizard en EcoFlow kunnen wij een vergoeding krijgen bij aankoop. U betaalt daarvoor niets extra. De modellen staan op volgorde van opslagcapaciteit.</p>
+  <p class="deal-label" data-offer-until="2026-12-21T00:00:00+01:00" hidden>Prijzen inclusief btw op <time datetime="2026-12-16">16 december 2026</time>. Controleer de totaalprijs inclusief accessoires, installatie en levering bij de aanbieder.</p>
   <div class="deal-list">
     <article class="deal-card">
-      <h3>HomeWizard Plug-In Battery</h3>
-      <p class="deal-type">Met stekker · 2,7 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden>
-        <p class="deal-price">€ 1.095</p>
-        <p>P1-meter € 24,95: samen € 1.119,95 vóór eventuele extra benodigdheden of verzendkosten. Prijs gecontroleerd op 12 december.</p>
+      <div>
+        <p class="deal-type">2,4 kWh · Uitbreidbaar</p>
+        <h3>Zendure SolarFlow 2400 AC+</h3>
+        <p>Voor bestaande zonnepanelen. De opslag zit al in de hoofdunit. Controleer of de meter en de aansluiting bij uw woning passen.</p>
       </div>
-      <p>Een geschikte P1-meter is nodig. Controleer de actuele batterijprijs, meter en complete kosten bij HomeWizard.</p>
-      <a class="deal-button" href="https://partner.homewizard.com/c/?si=18407&amp;li=1795784&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-homewizard&amp;dl=nl%2Fplug-in-battery%2F" target="_blank" rel="sponsored nofollow noopener">Bekijk HomeWizard-prijs →</a>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 849</span></p>
+        <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-zendure-ac-plus&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+ ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h3>Zendure SolarFlow 2400 AC+</h3>
-      <p class="deal-type">Ingebouwde opslag · 2,4 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden><p class="deal-price">€ 849</p><p>Prijs gecontroleerd op 12 december.</p></div>
-      <p>Werkt naast bestaande zonnepanelen. Controleer de meegeleverde meter en de stroomgroep. Uitbreidbaar met passende AB3000L-accu's.</p>
-      <p data-offer-until="2027-01-06T00:00:00+01:00" hidden><strong>Code KQ135 geldt niet voor dit model.</strong></p>
-      <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-zendure-ac-plus&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+-prijs en levering →</a>
+      <div>
+        <p class="deal-type">2,7 kWh · Met stekker</p>
+        <h3>HomeWizard Plug-In Battery</h3>
+        <p>Een geschikte meter is nodig. <span data-offer-until="2026-12-21T00:00:00+01:00" hidden>Met een losse P1-meter van € 24,95 betaalt u samen € 1.119,95 vóór verzendkosten. </span>Heeft u zonnepanelen en stroom van Eneco? Bekijk ook <a href="https://www.eneco.nl/energieproducten/thuisbatterij-kopen/">het Eneco-aanbod</a><span data-offer-until="2026-12-21T00:00:00+01:00" hidden> van € 995 per batterij inclusief P1-meter en verzending, voor maximaal vier batterijen</span>.</p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 1.095</span></p>
+        <a class="deal-button" href="https://partner.homewizard.com/c/?si=18407&amp;li=1795784&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-homewizard&amp;dl=nl%2Fplug-in-battery%2F" target="_blank" rel="sponsored nofollow noopener">Bekijk HomeWizard ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h3>Zendure 2400 AC+ + 1× AB3000L</h3>
-      <p class="deal-type">Uitbreidbare AC+-set · 5,28 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden><p class="deal-price">€ 1.458</p><p>Setprijs gecontroleerd op 12 december.</p></div>
-      <p>Selecteer de AC+ met één AB3000L: 2,4 kWh ingebouwd plus 2,88 kWh uitbreiding. Dit is een andere serie dan de 2400 AC met AB3000X.</p>
-      <p><strong>Let op levering:</strong> de extra AB3000L-module heeft volgens Zendure een verwachte levertijd van 30–35 dagen.</p>
-      <p data-offer-until="2027-01-06T00:00:00+01:00" hidden>Code KQ135 geldt niet voor deze AC+-set.</p>
-      <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-zendure-ac-plus-set&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928520959" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+-set en levering →</a>
+      <div>
+        <p class="deal-type">5,024 kWh · AC-opslag</p>
+        <h3>EcoFlow STREAM AC 5000</h3>
+        <p>Basisuitvoering voor opslag naast uw huidige zonnepanelen. Vergelijk ook de meter, de aansluiting en eventuele installatiekosten.</p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 1.399</span></p>
+        <a class="deal-button" href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=thuisbatterijen__kerst2026-ecoflow-ac5000&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fproducts%2Fstream-ac-solar-battery" target="_blank" rel="sponsored nofollow noopener">Bekijk AC 5000 ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h3>Meer opslag: Zendure Mix-serie</h3>
-      <p class="deal-type">3000 Mix AC+ of 4000 Mix AC+ · 8 kWh</p>
-      <p class="deal-price">Bekijk de actuele setprijs</p>
-      <p>Grotere opslag voor bestaande zonnepanelen, met maximaal 3 of 4 kW AC-vermogen. Laat de benodigde groep, bekabeling en aansluiting beoordelen voordat u voor dit vermogen kiest.</p>
-      <p data-offer-until="2027-01-06T00:00:00+01:00" hidden><strong>Kerstcode: <code>KQ135</code></strong> — volgens de nieuwe netwerkactie 8% korting op geselecteerde producten. De 2400 AC+ en 2400 Pro zijn uitgesloten. Controleer de gekozen Mix-uitvoering en korting bij afrekenen; we rekenen hier geen vaste setprijs voor.</p>
-      <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-zendure-mix&amp;dl=products%2Fsolarflow-mix-series" target="_blank" rel="sponsored nofollow noopener">Vergelijk Zendure Mix-modellen →</a>
+      <div>
+        <p class="deal-type">5,28 kWh · Set met uitbreiding</p>
+        <h3>Zendure AC+ met één AB3000L</h3>
+        <p>Kies de 2400 AC+ van 2,4 kWh én de module van 2,88 kWh. Vraag wanneer de hele set en meter geleverd worden. <span data-offer-until="2026-12-21T00:00:00+01:00" hidden>Zendure noemt 30–35 dagen voor de extra module. De setprijs alleen is te laag voor de subsidie in Flevoland.</span></p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 1.458</span></p>
+        <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-zendure-ac-plus-set&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928520959" target="_blank" rel="sponsored nofollow noopener">Bekijk de AC+-set ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h3>EcoFlow STREAM AC 5000</h3>
-      <p class="deal-type">AC-opslag · 5,024 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden><p class="deal-price">€ 1.399</p><p>Basisuitvoering, prijs gecontroleerd op 12 december. Controleer meter, aansluiting en complete kosten.</p></div>
-      <p>EcoFlow markeert dit als nieuw model. De STREAM-code hieronder sluit nieuwe modellen uit; er is daarom geen extra 5% van deze prijs afgetrokken. Dit is geen DELTA-powerstation of vaste PowerOcean-installatie.</p>
-      <a class="deal-button" href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=thuisbatterijen__kerst2026-ecoflow-ac5000&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fproducts%2Fstream-ac-solar-battery" target="_blank" rel="sponsored nofollow noopener">Bekijk STREAM AC 5000 en levering →</a>
+      <div>
+        <p class="deal-type">8 kWh · Meerdere uitvoeringen</p>
+        <h3>Zendure SolarFlow Mix</h3>
+        <p>Kies tussen 3 en 4 kW vermogen. Laat vóór het bestellen bepalen welke aansluiting nodig is en wat installatie kost.</p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price">Prijs per uitvoering</p>
+        <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__bf2026-zendure-mix&amp;dl=products%2Fsolarflow-mix-series" target="_blank" rel="sponsored nofollow noopener">Bekijk Mix ↗</a>
+      </div>
     </article>
   </div>
-  <p class="deal-note" data-offer-until="2027-01-01T00:00:00+01:00" hidden><strong>Ook STREAM vergelijken?</strong> De actieve Awin-code <code>AFFSTREAM5%</code> geeft volgens de campagne 5% korting op de STREAM-serie, behalve op nieuwe modellen. Controleer of uw gekozen uitvoering meedoet en of combineren met andere aanbiedingen mogelijk is; die combinatie is hier niet bevestigd. <a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=thuisbatterijen__kerst2026-stream-code&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fpages%2Fecoflow-stream-plug-in-thuisbatterij" target="_blank" rel="sponsored nofollow noopener">Bekijk EcoFlow STREAM en de actuele totaalprijs →</a>. STREAM is geen DELTA-powerstation of vaste PowerOcean-installatie.</p>
-  <p class="deal-note" data-offer-until="2026-12-16T00:00:00+01:00" hidden><strong>Eneco-stroomklant met zonnepanelen?</strong> Eneco vermeldt de HomeWizard-batterij voor € 995 inclusief verzending en P1-meter, met € 200 klantkorting per batterij (maximaal vier). Het aanbod vereist een Eneco-stroomcontract en eigen zonnepanelen. Vraag de persoonlijke code aan via <a href="https://www.eneco.nl/energieproducten/thuisbatterij-kopen/" target="_blank" rel="noopener">het Eneco-aanbod</a>. Dit is een andere kooproute; stapeling met andere acties en affiliatevergoeding zijn niet bevestigd. Vergelijk bij een overstap ook het energiecontract. Deze stekkerbatterij kan niet meedoen aan Eneco's sturingsdiensten.</p>
-  <p class="deal-note"><strong>Controleer levering per onderdeel:</strong> de <a href="https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">AC+-productpagina</a> vermeldt voorraad voor de hoofdunit, 7–15 dagen voor de P1-meter en 30–35 dagen voor de AB3000L-module. De actievoorwaarden noemen voor de gratis P1 echter 20–30 dagen. Laat de termijn voor uw gekozen set bevestigen; onderdelen kunnen apart komen en een bestelbare set is niet altijd direct compleet leverbaar.</p>
-  <p class="deal-note"><strong>Advertentie:</strong> via deze links kunnen wij bij aankoop een vergoeding ontvangen, zonder meerkosten voor u. Voorraad, prijzen en acties kunnen eerder wijzigen. Cadeaus en eventuele installatiekosten zijn niet in de vergelijking meegerekend.</p>
-  <p class="deal-note" data-offer-until="2027-01-06T00:00:00+01:00" hidden>De kerstpromotie met KQ135 staat in het netwerk als actief t/m 5 januari 2027; de 2400 AC+ en 2400 Pro zijn uitgesloten. Controleer de deelnemende uitvoering en uiteindelijke korting vóór betalen.</p>
-  <p class="deal-note">Prijsbronnen: <a href="https://www.homewizard.com/nl/plug-in-battery/" target="_blank" rel="noopener">HomeWizard batterij</a> · <a href="https://www.homewizard.com/nl/shop/wi-fi-p1-meter/" target="_blank" rel="noopener">P1-meter</a> · <a href="https://www.zendure.nl/pages/sale" target="_blank" rel="noopener">Zendure kerstactie</a> · <a href="https://nl.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">STREAM AC 5000</a>. <a href="/thuisbatterijen#batterij-aanbieders">Bekijk ook de verschillen tussen batterijtypen en aanbieders</a>.</p>
+  <p class="deal-note" data-offer-until="2027-01-06T00:00:00+01:00" hidden><strong>Zendure</strong> · Code <code>KQ135</code> geeft t/m 5 januari 2027 8% korting op geselecteerde producten. De 2400 AC+ en 2400 Pro zijn uitgesloten. Controleer uw uitvoering bij het afrekenen.</p>
+  <p class="deal-note" data-offer-until="2027-01-01T00:00:00+01:00" hidden><strong>EcoFlow</strong> · Code <code>AFFSTREAM5%</code> geeft 5% korting op deelnemende modellen uit de <a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=thuisbatterijen__kerst2026-stream-code&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fpages%2Fecoflow-stream-plug-in-thuisbatterij" target="_blank" rel="sponsored nofollow noopener">STREAM-serie (advertentie)</a>. Nieuwe modellen zijn uitgesloten. Reken voor de AC 5000 daarom zonder deze korting.</p>
 
+  <p class="deal-note">In Flevoland tellen zowel de totale opslag als de kosten exclusief btw. <a href="/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht#flevoland">Controleer uw offerte met de subsidiecheck</a>.</p>
+  <p class="deal-note" data-offer-until="2026-12-21T00:00:00+01:00" hidden>Prijsbronnen · <a href="https://www.homewizard.com/nl/plug-in-battery/">HomeWizard</a> · <a href="https://www.homewizard.com/nl/shop/wi-fi-p1-meter/">P1-meter</a> · <a href="https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus">Zendure AC+</a> · <a href="https://www.zendure.nl/pages/sale">Zendure actie</a> · <a href="https://nl.ecoflow.com/products/stream-ac-solar-battery">EcoFlow</a></p>
+  <p class="deal-note"><a href="/thuisbatterijen#batterij-aanbieders">Bekijk de verschillen in aansluiting en benodigdheden →</a></p>
 </section>
 <!-- battery-offers:end -->
       <section class="battery-guide" id="batterijnieuws" aria-labelledby="batterijnieuws-kop">
         <h2 id="batterijnieuws-kop">Actueel nieuws over thuisbatterijen</h2>
+        <h3>Flevoland opent het subsidieloket op 12 januari 2027</h3>
+        <p>De provincie stelt in 2027 opnieuw geld beschikbaar voor eigenaren en huurders. <a href="/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht#flevoland">Bereken hoeveel subsidie bij uw offerte past</a> en bekijk welke bewijsstukken u nodig heeft.</p>
         <h3>7 december: dubbele energiebelasting vanaf 2027</h3>
         <p>Leveranciers kunnen onder voorwaarden dubbele energiebelasting bij opslag en teruglevering voorkomen. De invoering verschilt mogelijk. Lees <a href="/btw-thuisbatterij-2027#energiebelasting-2027">de voorwaarden en vragen voor uw leverancier</a>.</p>
         <h3>Nieuwe Energie: spreid het stroomverbruik</h3>
@@ -335,7 +346,7 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
         <p>Vraag een prijs voor accu, omvormer, compatibele meter, kabels, aansluiting en ingebruikstelling samen. Laat eventuele softwarekosten en contractbinding apart zien. Controleer bij de garantie ook arbeid en vervoer. Noodstroom is een aparte functie: een gewone netgekoppelde batterij voedt bij een storing niet automatisch uw woning.</p>
         <p><strong>Vergelijk kWh én kW.</strong> HomeWizard vermeldt bijvoorbeeld 2,7 kWh opslag en 800 watt laden en ontladen per Plug-In Battery. Meer opslag is niet automatisch meer vermogen op dezelfde groep. Laat de exacte configuratie en aansluiting beoordelen en lees de <a href="/articles/2026-04-09-beste-thuisbatterij-2026-vergelijking">uitgebreide batterijvergelijking met offertecheck</a> vóór u de aanbieders hieronder vergelijkt.</p>
         <h2 id="battery-offers">Batterijopties voor Nederlandse kopers</h2>
-        <p>HomeWizard is een Nederlands merk en NextEnergy een Nederlandse energieleverancier. Zendure en EcoFlow zijn internationale merken met een Nederlandse webshop. Onderstaande links zijn advertenties: bij een aankoop kunnen wij een vergoeding ontvangen, zonder meerkosten voor u.</p>
+        <p>HomeWizard is een Nederlands merk en NextEnergy een Nederlandse energieleverancier. Zendure en EcoFlow zijn internationale merken met een Nederlandse webshop. De links naar HomeWizard, Zendure en EcoFlow zijn advertenties. Bij een aankoop kunnen wij een vergoeding ontvangen, zonder meerkosten voor u. De link naar NextEnergy gaat rechtstreeks naar de aanbieder.</p>
         <div class="battery-table-wrap" role="region" aria-label="Vergelijk batterijaanbieders" tabindex="0">
           <table class="battery-table">
             <thead><tr><th scope="col">Aanbieder / systeem</th><th scope="col">Type en opslag</th><th scope="col">Let hierop</th><th scope="col">Bekijk de set</th></tr></thead>
@@ -345,13 +356,13 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
               <tr><th scope="row">EcoFlow STREAM</th><td data-label="Type en opslag">Stekker / modulair · capaciteit verschilt per model</td><td data-label="Let hierop">STREAM is iets anders dan DELTA-powerstations of PowerOcean. NL-webshop met iDEAL.</td><td data-label="Bekijk de set"><a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=thuisbatterijen__stream&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fpages%2Fecoflow-stream-plug-in-thuisbatterij" class="btn-affiliate" target="_blank" rel="sponsored nofollow noopener">EcoFlow STREAM &rarr;</a></td></tr>
               <tr><th scope="row">EcoFlow STREAM AC 5000</th><td data-label="Type en opslag">AC-opslag · 5,024 kWh</td><td data-label="Let hierop">Voor bestaande zonnepanelen; grotere opslag dan de kleine STREAM-modellen. Controleer netvoeding, stroomgroep en eventuele uitbreiding.</td><td data-label="Bekijk de set"><a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=thuisbatterijen__stream-ac5000&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fproducts%2Fstream-ac-solar-battery" class="btn-affiliate" target="_blank" rel="sponsored nofollow noopener">STREAM AC 5000 &rarr;</a></td></tr>
               <tr><th scope="row">Zendure SolarFlow 800 Plus</th><td data-label="Type en opslag">Opslag met directe PV-ingang</td><td data-label="Let hierop">Voor passende losse of balkonpanelen. Controleer paneelspanning, aansluitingen en de meegeleverde accu. Een bestaande dakomvormer sluit u hier niet zomaar op aan.</td><td data-label="Bekijk de set"><a href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=thuisbatterijen__zendure-balkon&amp;dl=products%2Fsolarflow-800-plus" class="btn-affiliate" target="_blank" rel="sponsored nofollow noopener">Zendure balkonopslag &rarr;</a></td></tr>
-              <tr><th scope="row">NextEnergy Plug-in batterij</th><td data-label="Type en opslag">Stekker · circa 2,1 kWh; P1-meter inbegrepen</td><td data-label="Let hierop">Nederlandse aanbieder. Controleer de contractvoorwaarden: de aangeboden terugverdiengarantie vereist een dynamisch stroomcontract bij NextEnergy. Betaalmethoden bij de aanbieder controleren.</td><td data-label="Bekijk de set"><a href="https://partners.nextenergy.nl/c/?si=17689&amp;li=1765747&amp;wi=419918&amp;ws=thuisbatterijen__nextenergy&amp;dl=smart-home%2Fplug-in-batterij-kopen" class="btn-affiliate" target="_blank" rel="sponsored nofollow noopener">NextEnergy batterij &rarr;</a></td></tr>
+              <tr><th scope="row">NextEnergy Plug-in batterij</th><td data-label="Type en opslag">Stekker · circa 2,1 kWh; P1-meter inbegrepen</td><td data-label="Let hierop">Nederlandse aanbieder. Controleer de contractvoorwaarden: de aangeboden terugverdiengarantie vereist een dynamisch stroomcontract bij NextEnergy. Betaalmethoden bij de aanbieder controleren.</td><td data-label="Bekijk de set"><a href="https://www.nextenergy.nl/smart-home/plug-in-batterij-kopen" style="text-decoration:underline">NextEnergy batterij &rarr;</a></td></tr>
             </tbody>
           </table>
         </div>
         <p><strong>Bestaande dakpanelen of losse balkonpanelen?</strong> AC-opslag gebruikt de wisselstroom in uw woning en kan naast een bestaand zonnepanelensysteem werken. Bij directe PV-opslag sluiten passende panelen op de batterijregelaar aan. Controleer daarom eerst welke situatie u heeft; die sets zijn niet onderling uitwisselbaar.</p>
-        <p class="battery-small">Zendure AC+ en de bijbehorende kooproute gecontroleerd op 12 december 2026. Overige modelinformatie gecontroleerd op 12 oktober; NextEnergy toegevoegd op 28 oktober. Actuele prijs, levering, betaalmethoden en garantie staan bij de aanbieder. Vergelijk inclusief energiemeter, kabels, eventuele aanpassing van de groep en installatie.</p>
-        <p class="battery-small">Bron nieuwe optie: <a href="https://www.nextenergy.nl/smart-home/plug-in-batterij-kopen">NextEnergy product en contractvoorwaarden</a> · <a href="https://www.nextenergy.nl/veelgestelde-vragen/plug-in-batterij-p1-meter">meegeleverde P1-meter</a>. Een aanbod met een besparingsgarantie is geen algemene voorspelling van het rendement van thuisbatterijen. Beoordeel ook de energiekosten en voorwaarden van het bijbehorende contract.</p>
+        <p class="battery-small">De links naar Zendure AC+ en NextEnergy zijn op 16 december 2026 bijgewerkt. Actuele prijs, levering, betaalmethoden en garantie staan bij de aanbieder. Vergelijk inclusief energiemeter, kabels, eventuele aanpassing van de groep en installatie.</p>
+        <p class="battery-small"><a href="https://www.nextenergy.nl/smart-home/plug-in-batterij-kopen">NextEnergy product en contractvoorwaarden</a> · <a href="https://www.nextenergy.nl/veelgestelde-vragen/plug-in-batterij-p1-meter">meegeleverde P1-meter</a>. Een aanbod met een besparingsgarantie is geen algemene voorspelling van het rendement van thuisbatterijen. Beoordeel ook de energiekosten en voorwaarden van het bijbehorende contract.</p>
         <div class="battery-installed" id="vaste-opslag">
           <h3>Een grotere vaste thuisbatterij nodig?</h3>
           <p>EcoFlow PowerOcean is een vaste oplossing met professionele installatie, geen stekkerbatterij. Vergelijk een complete offerte op bruikbare kWh, laad- en ontlaadvermogen, omvormer, montage, aanpassing van de meterkast en eventuele abonnementskosten. Een webshopprijs voor alleen een accu is hiermee niet vergelijkbaar.</p>
@@ -444,7 +455,7 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
 
 <footer>
   <div class="footer-inner">
-    <span class="footer-logo">Saldering<span>Update</span>.nl</span>
+    <span class="footer-logo">Salderings<span>Update</span></span>
     <span>Geen financieel advies · raadpleeg altijd uw installateur of energieleverancier</span>
     <div class="footer-links">
       <a href="/privacy">Privacy</a>

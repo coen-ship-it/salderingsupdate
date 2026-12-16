@@ -35,15 +35,6 @@ DAISYCON_MEDIA = "419918"
 # 29 sep 2026; Daisycon-aanmeldstatus opnieuw gecontroleerd op 12 okt 2026.
 
 PARTNERS: dict[str, dict] = {
-    "nextenergy_batterij": {
-        "network": "daisycon",
-        "base": "https://partners.nextenergy.nl/c/",
-        "si": "17689",
-        "li": "1765747",
-        "name": "NextEnergy",
-        "url": "https://www.nextenergy.nl/smart-home/plug-in-batterij-kopen",
-        "fee": "Plug-in batterij: 6% (goedgekeurd, 28 oktober 2026)",
-    },
     "frank_energie": {
         "network": "daisycon",
         "base": "https://jf79.net/c/",
