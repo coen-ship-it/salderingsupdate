@@ -9,12 +9,14 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-YVNKE5E8EF');
+      if (['salderingsupdate.nl', 'www.salderingsupdate.nl'].includes(window.location.hostname)) {
+        gtag('config', 'G-YVNKE5E8EF');
+      }
     </script>
-    <meta name="description" content="Geen ISDE voor thuisbatterijen. Controleer lokale regelingen en voorwaarden voor btw-teruggaaf; vergelijk complete sets en energiecontracten.">
+    <meta name="description" content="Geen ISDE voor thuisbatterijen. Flevoland opent op 12 januari 2027 om 09.00 uur. Bereken uw mogelijke subsidie tot € 1.250 en bekijk de btw-regels.">
     <meta name="robots" content="index, follow">
     <meta property="og:title" content="Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf">
-    <meta property="og:description" content="Geen ISDE voor thuisbatterijen. Controleer lokale regelingen en voorwaarden voor btw-teruggaaf; vergelijk complete sets en energiecontracten.">
+    <meta property="og:description" content="Geen ISDE voor thuisbatterijen. Flevoland opent op 12 januari 2027 om 09.00 uur. Bereken uw mogelijke subsidie tot € 1.250 en bekijk de btw-regels.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://salderingsupdate.nl/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht">
     <meta property="og:site_name" content="SalderingsUpdate.nl">
@@ -29,9 +31,6 @@
         html{scroll-behavior:smooth}
         body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
         a{color:inherit;text-decoration:none}
-        .breaking{background:var(--danger);color:var(--white);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 0;text-align:center}
-        .breaking-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:center;gap:10px}
-        .breaking-label{background:var(--white);color:var(--danger);padding:2px 8px;border-radius:2px;font-size:.7rem;font-weight:700;letter-spacing:.1em;flex-shrink:0}
         .masthead{background:var(--cream);border-bottom:3px double var(--black);padding:.75rem 0}
         .masthead-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
         .masthead-date{font-size:.75rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
@@ -107,9 +106,9 @@
     {
       "@type": "NewsArticle",
       "headline": "Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf",
-      "description": "Geen ISDE voor thuisbatterijen. Controleer lokale regelingen en de voorwaarden voor btw-teruggaaf; vergelijk complete sets en energiecontracten.",
+      "description": "Geen ISDE voor thuisbatterijen. Flevoland opent op 12 januari 2027 om 09.00 uur. Bereken uw mogelijke subsidie tot € 1.250 en bekijk de btw-regels.",
       "datePublished": "2026-04-28",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-16",
       "author": {
         "@type": "Organization",
         "name": "SalderingsUpdate.nl"
@@ -161,7 +160,7 @@
     "@id": "https://salderingsupdate.nl/articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht"
   },
   "datePublished": "2026-04-28",
-  "dateModified": "2026-12-07",
+  "dateModified": "2026-12-16",
   "inLanguage": "nl-NL",
   "author": {
     "@type": "Organization",
@@ -237,35 +236,30 @@
 <script defer src="/assets/affiliate-tracking.js"></script>
 <link rel="stylesheet" href="/assets/battery-offers.css">
 <script defer src="/assets/battery-offers.js"></script>
+<link rel="stylesheet" href="/assets/flevoland.css">
+<script defer src="/assets/flevoland.js"></script>
+<link rel="stylesheet" href="/assets/wegwijzer.css">
 </head>
 <body>
 
-<div class="breaking">
-  <div class="breaking-inner">
-    <span class="breaking-label">Actueel</span>
-    Salderingsregeling stopt per 1 januari 2027 — <a href="/" style="color:#fff;text-decoration:underline">lees het laatste nieuws</a>
-  </div>
-</div>
-
 <header class="masthead">
   <div class="masthead-inner">
-    <span class="masthead-date">28 april 2026</span>
     <div class="masthead-logo">
-      <a href="/"><span class="logo-wordmark">Saldering<span>Update</span>.nl</span></a>
-      <span class="logo-tagline">Onafhankelijk nieuws over de energietransitie</span>
+      <a href="/"><span class="logo-wordmark">Salderings<span>Update</span></span></a>
+      <span class="logo-tagline">Nieuws en advies over zonnestroom</span>
     </div>
     <div class="masthead-actions"></div>
   </div>
 </header>
 
-<nav class="nav-bar">
+<nav class="nav-bar" aria-label="Hoofdnavigatie">
   <div class="nav-inner">
     <a href="/nieuws">Nieuws</a>
-    <a href="/thuisbatterijen">Thuisbatterijen</a>
-    <a href="/contracten">Contracten</a>
-<a href="/terugleverkosten">Terugleverkosten</a>
-    <a href="/subsidies" class="active">Subsidies</a>
     <a href="/regelgeving">Regelgeving</a>
+    <a href="/thuisbatterijen">Thuisbatterijen</a>
+    <a href="/subsidies" class="active">Subsidies</a>
+    <a href="/contracten">Contracten</a>
+    <a href="/terugleverkosten">Terugleverkosten</a>
     <a href="/faq">FAQ</a>
   </div>
 </nav>
@@ -276,90 +270,139 @@
   <header class="article-header">
     <div class="kicker">Subsidies &amp; financiering</div>
     <h1>Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf</h1>
-    <p class="deck">Geen ISDE voor thuisbatterijen. Lees hoe u lokale regelingen en btw-teruggaaf beoordeelt, inclusief de actuele aanvraagstatus in Flevoland.</p>
-    <div class="article-meta byline"><span>Gepubliceerd: <time datetime="2026-04-28">28 april 2026</time></span><span>Bijgewerkt op <time datetime="2026-12-07">7 december 2026</time></span><span class="author">SalderingsUpdate.nl</span></div>
+    <p class="deck">Er is geen landelijke ISDE voor een thuisbatterij. In Flevoland kunt u vanaf 12 januari 2027 tot € 1.250 aanvragen. Bekijk of uw offerte binnen de grenzen valt.</p>
+    <div class="article-meta byline"><span>Gepubliceerd: <time datetime="2026-04-28">28 april 2026</time></span><span>Bijgewerkt op <time datetime="2026-12-16">16 december 2026</time></span><span class="author">SalderingsUpdate.nl</span></div>
   </header>
 
 
   <div class="article-body">
-    <p class="guide-note"><strong>Wat is bijgewerkt op 7 december?</strong> Nieuws over energiebelasting is toegevoegd; aankoopprijzen, levering en campagnevoorwaarden zijn opnieuw gecontroleerd. De netvergoeding en Eneco BuurtSturing zijn op 18 november toegevoegd. De aanvraagstatus van Flevoland en btw-uitleg zijn op 10 november herzien; de peildatum staat bij die onderdelen.</p>
-    <p>Wie een thuisbatterij voor 2027 overweegt, wil weten welke bijdrage werkelijk beschikbaar is. Houd aanschafsubsidie, btw-teruggaaf, een lening en een vergoeding voor aansturing apart. Een lening moet u terugbetalen; btw-teruggaaf en sturingsinkomsten hebben eigen voorwaarden en verplichtingen. Een commerciële korting is evenmin een subsidie.</p>
-    <p><strong>Een batterij overwegen?</strong> <a href="/thuisbatterijen">Vergelijk stekkerbatterijen, modulaire sets en vaste opslag</a> op aansluiting en complete kosten. Wilt u eerst weten of btw-teruggaaf voor u mogelijk is? Lees de <a href="/btw-thuisbatterij-2027">btw-voorwaarden voor thuisbatterijen</a> voordat u een voordeel van de prijs aftrekt.</p>
-    <p class="guide-note" data-offer-until="2026-12-20T00:00:00+01:00" hidden><a href="#tijdelijke-batterijprijzen">Batterijopties: bekijk actuele prijzen en leveringsvoorwaarden</a>. Dit zijn commerciële aanbiedingen, geen subsidieregelingen.</p>
-    <p><strong>Nieuws 7 december:</strong> het voorkomen van dubbele energiebelasting vanaf 2027 is geen aanschafsubsidie. Lees <a href="/btw-thuisbatterij-2027#energiebelasting-2027">welke voorwaarden en leveranciersafspraken gelden</a>.</p>
-    <h2>Geen ISDE-subsidie voor een particuliere thuisbatterij</h2>
-    <p>De <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren" target="_blank" rel="noopener">RVO vermeldt expliciet dat thuisbatterijen niet onder de ISDE vallen</a>. Controleer voor een aankoop in 2027 altijd de dan geldende regels. Een aanvraagformulier of advertentie is geen bewijs dat een regeling bestaat. Reken een aangekondigde of verwachte bijdrage niet alvast als korting mee.</p>
-    <h2>Btw-teruggaaf is geen 0%-tarief</h2>
+    <nav class="jump-links" aria-label="Op deze pagina">
+      <a href="#flevoland">Subsidiecheck Flevoland</a>
+      <a href="#buiten-flevoland">Andere provincies</a>
+      <a href="#btw">Btw terugvragen</a>
+      <a href="#tijdelijke-batterijprijzen">Vergelijk batterijen</a>
+    </nav>
+
+    <section class="grant" aria-labelledby="flevoland">
+      <h2 id="flevoland">Hoeveel subsidie geeft Flevoland?</h2>
+      <p>De <a href="https://www.flevoland.nl/actueel/subsidie-thuisbatterijen-opent-12-januari-opnieuw">provincie Flevoland</a> opent het loket op <strong><time datetime="2027-01-12T09:00:00+01:00">dinsdag 12 januari 2027 om 09.00 uur</time></strong>. Woningeigenaren en huurders in de provincie kunnen maximaal 25% van de meetellende kosten terugkrijgen, van € 750 tot € 1.250 per aanvraag.</p>
+      <div class="grant-box">
+        <h3>Check uw offerte</h3>
+        <p>Tel alleen de aanschaf en installatie van de batterij mee. Laat btw, zonnepanelen, aanpassingen aan de meterkast en de netaansluiting buiten het bedrag.</p>
+        <form id="flevo-form" hidden novalidate>
+          <div class="grant-inputs">
+            <label for="flevo-cost">Kosten exclusief btw
+              <span><b aria-hidden="true">€</b><input type="text" inputmode="decimal" autocomplete="off" placeholder="4.000" id="flevo-cost" required aria-describedby="flevo-help"></span>
+            </label>
+            <label for="flevo-kwh">Totale opslag in kWh
+              <span><input type="text" inputmode="decimal" autocomplete="off" placeholder="5,28" id="flevo-kwh" required aria-describedby="flevo-help"><b aria-hidden="true">kWh</b></span>
+            </label>
+          </div>
+          <p id="flevo-help">Neem de bruto capaciteit van alle modules samen. Uw invoer blijft op dit apparaat.</p>
+          <button type="submit">Bereken mogelijke subsidie <span aria-hidden="true">→</span></button>
+          <div id="flevo-result" role="status" aria-atomic="true"></div>
+        </form>
+        <p class="grant-example"><strong>Rekenvoorbeeld</strong> · Bij € 4.000 exclusief btw en 6 kWh is de bijdrage maximaal € 1.000. Onder € 3.000 of buiten 5 tot en met 20 kWh is de uitkomst € 0. Vanaf € 5.000 geldt het maximum van € 1.250.</p>
+      </div>
+      <p>Een set van 5,28 kWh kan dus groot genoeg zijn en toch te weinig kosten voor subsidie. Vergelijk ook wat u zonder bijdrage betaalt. Extra opslag kopen om de drempel te halen kan per saldo duurder uitvallen.</p>
+      <h3 id="documenten">Wat moet u klaarleggen?</h3>
+      <ul>
+        <li>Een offerte, (deel)factuur en bankafschrift van de (aan)betaling. Controleer uw naam en adres, leverancier, merk, model en opslagcapaciteit. De factuur en het betaalbewijs moeten van 1 januari 2026 of later zijn. Koopt u online zonder offerte? Een bestelbevestiging kan die vervangen.</li>
+        <li>Een energierekening met teruglevering, of een energiecontract met bewijs van teruglevering. Zijn de zonnepanelen pas gekocht en nog niet geplaatst? Gebruik dan de offerte, (deel)factuur en het bankafschrift van de (aan)betaling voor de panelen, alle drie vanaf 1 januari 2026.</li>
+        <li>Als eigenaar een kadastraal uittreksel. Als huurder een lopend energiecontract en schriftelijke toestemming van de verhuurder, ook om de batterij bij verhuizing mee te nemen.</li>
+      </ul>
+      <details>
+        <summary>Welke eisen gelden voor installatie en gebruik?</summary>
+        <p>Installeer de batterij binnen zes maanden na verzending van de beschikking. Voor een vast systeem is een gecertificeerde installateur nodig. De batterij moet een CE-markering hebben en geregistreerd zijn op energieleveren.nl. Voor vaste of slim aangestuurde batterijen is een energiemanagementsysteem vereist.</p>
+        <p>Gebruik de batterij vooral voor uw eigen zonnestroom. Van april tot en met september mag u tussen 12.00 en 15.00 uur geen stroom terugleveren. Van oktober tot en met maart mag de batterij tussen 17.00 en 21.00 uur niet uit het net laden. Vraag vooraf of uw leverancier die tijden kan instellen.</p>
+      </details>
+      <p>Voor 2027 is € 875.000 beschikbaar, tot en met juni gelijk verdeeld over huurders en eigenaren. De provincie behandelt volledige aanvragen op volgorde van binnenkomst zolang er budget is. Was het geld in 2026 op toen u aanvroeg? Dien dan een nieuwe, volledige aanvraag in.</p>
+      <p class="grant-sources"><a href="https://www.flevoland.nl/loket/loketoverview/subsidie-thuisbatterij-provincie-flevoland-aanvrag">Naar het provinciale subsidieloket ↗</a> <a href="https://lokaleregelgeving.overheid.nl/CVDR750157">Lees de volledige regeling ↗</a></p>
+    </section>
+    <h2 id="buiten-flevoland">Wat geldt er buiten Flevoland?</h2>
+    <p>De thuisbatterij valt buiten de <a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren">landelijke ISDE voor woningeigenaren</a>. Kijk bij uw eigen gemeente of provincie of er een lokale regeling is. Vergelijk bij twijfel eerst de <a href="#tijdelijke-batterijprijzen">kosten van een batterij zonder subsidie</a>.</p>
+    <h2 id="btw">Wanneer kunt u de btw terugvragen?</h2>
     <p>De Belastingdienst sluit thuisbatterijen uit van het nultarief voor zonnepanelen. Mogelijke btw-teruggaaf hangt onder meer samen met stroomhandel, EMS, een dynamisch contract en de KOR. Alleen privégebruik geeft geen recht op teruggaaf. Lees <a href="/btw-thuisbatterij-2027">de voorwaarden en gevolgen van btw-teruggaaf</a> voordat u met een nettoprijs rekent.</p>
     <p>Teruggaaf kan ook verplichtingen meebrengen: btw-aangiften, btw over vergoedingen en een correctie voor privégebruik. De factuur en het energiecontract moeten op dezelfde naam staan. Wie de KOR gebruikt, kan niet zomaar de aanschaf-btw aftrekken. Laat een verkoper daarom de brutoprijs én de fiscale aannames specificeren; een geadverteerde nettoprijs is geen persoonlijke toezegging van de Belastingdienst.</p>
-    <h2 id="flevoland">Flevoland: aanvragen in 2026 gesloten, nieuwe ronde aangekondigd</h2>
-    <p><strong>Stand op 10 november 2026:</strong> de provincie meldt dat de maximale hoeveelheid aanvragen voor de ronde van 1 oktober is bereikt. Nieuwe aanvragen voor 2026 zijn niet meer mogelijk. Volgens de provincie kan begin 2027 opnieuw worden aangevraagd; het bericht noemt nog geen precieze openingsdatum. Bekijk het <a href="https://www.flevoland.nl/actueel/subsidie-beschikbaar-voor-thuisbatterijen-in-flevo" target="_blank" rel="noopener">actuele bericht van provincie Flevoland</a> voordat u bestelt of een aanvraag voorbereidt.</p>
-    <p>Dit is een provinciale regeling, geen landelijke subsidie. Een nieuwe aanvraagronde betekent ook niet dat iedere batterij of ieder huishouden in aanmerking komt. Controleer straks opnieuw de doelgroep, capaciteitseisen, aankoop- en installatiemomenten en het beschikbare budget. Reken tot een toekenning ook met een scenario zonder deze bijdrage.</p>
+    <p>Ook de <a href="/btw-thuisbatterij-2027#energiebelasting-2027">regeling rond dubbele energiebelasting vanaf 2027</a> staat los van de aanschaf. Vraag uw leverancier of die de regeling toepast.</p>
     <h2>Gemeentelijke regelingen: controleer de exacte voorwaarden</h2>
     <p>Een algemeen duurzaamheidsfonds is niet automatisch een batterijsubsidie. Controleer bij uw gemeente of provincie of thuisopslag expliciet als maatregel is opgenomen, of uw woning en aanvraagdatum passen en of er nog budget is. Vraag of u moet aanvragen vóór bestelling of installatie. Bewaar de officiële regeling en eventuele beschikking bij uw offerte.</p>
     <p>Deze pagina noemt geen algemene gemeentelijke bedragen of steden zonder een actuele, controleerbare regeling. Bekijk <a href="/subsidies#lokaal">de checklist voor lokale subsidies en financiering</a>. Een gunstige lening is iets anders dan een bedrag dat u niet hoeft terug te betalen. Vergelijk totale financieringskosten en voorwaarden afzonderlijk van de prijs van de batterij.</p>
-    <h2 id="netondersteuning">Nieuw: vergoeding voor netondersteuning vanaf november 2026</h2>
+    <h2 id="netondersteuning">Vergoeding voor netondersteuning sinds november 2026</h2>
     <p>De <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/11/09/overheid-en-energiesector-spreken-doel-en-acties-af-voor-meer-grote-batterijen-in-nederland" target="_blank" rel="noopener">Rijksoverheid meldt op 9 november</a> dat huishoudens sinds 1 november via deelnemende energieleveranciers een vergoeding kunnen krijgen als hun apparatuur drukke stroomnetten helpt ontlasten. De startgebieden liggen in Gelderland, Utrecht, Flevoland en Noord-Brabant; landelijke uitbreiding is voor 2027 aangekondigd. Het gaat om een dienstvergoeding, niet om een algemene aanschafsubsidie.</p>
     <p>Of u kunt deelnemen, hangt af van postcode, leverancier, batterij en aansturing. Een willekeurige stekkerbatterij kopen geeft dus geen automatisch recht op geld. Vraag schriftelijk hoe lang de afspraken lopen, wanneer uitbetaling plaatsvindt en wat er gebeurt bij een overstap. Reken nog niet met deelname zolang die niet is bevestigd.</p>
     <h3>Eneco BuurtSturing: andere voorwaarden dan BatterijSturing</h3>
     <p><a href="https://www.eneco.nl/energieproducten/batterijsturing/" target="_blank" rel="noopener">Eneco noemt op 18 november</a> voor BuurtSturing minimaal € 60 per jaar en € 150 extra aankoopkorting voor de eerste 500 klanten. Er zijn een geschikte Sessy- of Enphase-batterij, een Eneco-stroomcontract, een slimme meter en een deelnemend gebied nodig. Beschikbaarheid van de eerste-500-actie is hier niet bevestigd. De afzonderlijke dienst BatterijSturing werkt niet met een dynamisch contract; BuurtSturing kan dat wel.</p>
     <p>De HomeWizard-stekkerbatterij doet niet mee aan deze Eneco-sturingsdiensten. Tel hun vergoedingen dus niet op bij de besparing van een HomeWizard, Zendure of ander niet bevestigd model. Vergelijk <a href="/thuisbatterijen">de batterijtypen en complete aankoopkosten</a> en <a href="/contracten">de totale kosten van het energiecontract</a> voordat u een pakket kiest.</p>
     <!-- battery-offers:start -->
-<section class="battery-deals" id="tijdelijke-batterijprijzen" aria-labelledby="deal-heading" data-offer-until="2026-12-20T00:00:00+01:00" hidden>
-  <p class="deal-label">Prijzen en netwerkacties · gecontroleerd op <time datetime="2026-12-12">12 december 2026</time></p>
-  <h3 id="deal-heading">Batterijprijzen en kerstacties vergelijken</h3>
-  <p>Een lagere aankoopprijs is geen subsidie of garantie op rendement. Kies eerst de passende opslag en aansluiting. Prijzen hieronder zijn inclusief btw; controleer de actuele totaalprijs en levering bij de aanbieder.</p>
+<section class="battery-deals" id="tijdelijke-batterijprijzen" aria-labelledby="deal-heading">
+  <h3 id="deal-heading">Vijf thuisbatterijen naast elkaar</h3>
+  <p>Levert u overdag 6 kWh terug en verbruikt u daarna 3 kWh? Dan kunt u die avond hooguit 3 kWh uit een batterij benutten. Bekijk dit voor meerdere dagen en seizoenen.</p>
+  <p class="deal-note"><strong>Advertentie:</strong> via de knoppen naar Zendure, HomeWizard en EcoFlow kunnen wij een vergoeding krijgen bij aankoop. U betaalt daarvoor niets extra. De modellen staan op volgorde van opslagcapaciteit.</p>
+  <p class="deal-label" data-offer-until="2026-12-21T00:00:00+01:00" hidden>Prijzen inclusief btw op <time datetime="2026-12-16">16 december 2026</time>. Controleer de totaalprijs inclusief accessoires, installatie en levering bij de aanbieder.</p>
   <div class="deal-list">
     <article class="deal-card">
-      <h4>HomeWizard Plug-In Battery</h4>
-      <p class="deal-type">Met stekker · 2,7 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden>
-        <p class="deal-price">€ 1.095</p>
-        <p>P1-meter € 24,95: samen € 1.119,95 vóór eventuele extra benodigdheden of verzendkosten. Prijs gecontroleerd op 12 december.</p>
+      <div>
+        <p class="deal-type">2,4 kWh · Uitbreidbaar</p>
+        <h4>Zendure SolarFlow 2400 AC+</h4>
+        <p>Voor bestaande zonnepanelen. De opslag zit al in de hoofdunit. Controleer of de meter en de aansluiting bij uw woning passen.</p>
       </div>
-      <p>Een geschikte P1-meter is nodig. Controleer de actuele batterijprijs, meter en complete kosten bij HomeWizard.</p>
-      <a class="deal-button" href="https://partner.homewizard.com/c/?si=18407&amp;li=1795784&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-homewizard&amp;dl=nl%2Fplug-in-battery%2F" target="_blank" rel="sponsored nofollow noopener">Bekijk HomeWizard-prijs →</a>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 849</span></p>
+        <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-zendure-ac-plus&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+ ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h4>Zendure SolarFlow 2400 AC+</h4>
-      <p class="deal-type">Ingebouwde opslag · 2,4 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden><p class="deal-price">€ 849</p><p>Prijs gecontroleerd op 12 december.</p></div>
-      <p>Werkt naast bestaande zonnepanelen. Controleer de meegeleverde meter en de stroomgroep. Uitbreidbaar met passende AB3000L-accu's.</p>
-      <p data-offer-until="2027-01-06T00:00:00+01:00" hidden><strong>Code KQ135 geldt niet voor dit model.</strong></p>
-      <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-zendure-ac-plus&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928717567" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+-prijs en levering →</a>
+      <div>
+        <p class="deal-type">2,7 kWh · Met stekker</p>
+        <h4>HomeWizard Plug-In Battery</h4>
+        <p>Een geschikte meter is nodig. <span data-offer-until="2026-12-21T00:00:00+01:00" hidden>Met een losse P1-meter van € 24,95 betaalt u samen € 1.119,95 vóór verzendkosten. </span>Heeft u zonnepanelen en stroom van Eneco? Bekijk ook <a href="https://www.eneco.nl/energieproducten/thuisbatterij-kopen/">het Eneco-aanbod</a><span data-offer-until="2026-12-21T00:00:00+01:00" hidden> van € 995 per batterij inclusief P1-meter en verzending, voor maximaal vier batterijen</span>.</p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 1.095</span></p>
+        <a class="deal-button" href="https://partner.homewizard.com/c/?si=18407&amp;li=1795784&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-homewizard&amp;dl=nl%2Fplug-in-battery%2F" target="_blank" rel="sponsored nofollow noopener">Bekijk HomeWizard ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h4>Zendure 2400 AC+ + 1× AB3000L</h4>
-      <p class="deal-type">Uitbreidbare AC+-set · 5,28 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden><p class="deal-price">€ 1.458</p><p>Setprijs gecontroleerd op 12 december.</p></div>
-      <p>Selecteer de AC+ met één AB3000L: 2,4 kWh ingebouwd plus 2,88 kWh uitbreiding. Dit is een andere serie dan de 2400 AC met AB3000X.</p>
-      <p><strong>Let op levering:</strong> de extra AB3000L-module heeft volgens Zendure een verwachte levertijd van 30–35 dagen.</p>
-      <p data-offer-until="2027-01-06T00:00:00+01:00" hidden>Code KQ135 geldt niet voor deze AC+-set.</p>
-      <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-zendure-ac-plus-set&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928520959" target="_blank" rel="sponsored nofollow noopener">Bekijk AC+-set en levering →</a>
+      <div>
+        <p class="deal-type">5,024 kWh · AC-opslag</p>
+        <h4>EcoFlow STREAM AC 5000</h4>
+        <p>Basisuitvoering voor opslag naast uw huidige zonnepanelen. Vergelijk ook de meter, de aansluiting en eventuele installatiekosten.</p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 1.399</span></p>
+        <a class="deal-button" href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=subsidie-thuisbatterij-2027-overzicht__kerst2026-ecoflow-ac5000&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fproducts%2Fstream-ac-solar-battery" target="_blank" rel="sponsored nofollow noopener">Bekijk AC 5000 ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h4>Meer opslag: Zendure Mix-serie</h4>
-      <p class="deal-type">3000 Mix AC+ of 4000 Mix AC+ · 8 kWh</p>
-      <p class="deal-price">Bekijk de actuele setprijs</p>
-      <p>Grotere opslag voor bestaande zonnepanelen, met maximaal 3 of 4 kW AC-vermogen. Laat de benodigde groep, bekabeling en aansluiting beoordelen voordat u voor dit vermogen kiest.</p>
-      <p data-offer-until="2027-01-06T00:00:00+01:00" hidden><strong>Kerstcode: <code>KQ135</code></strong> — volgens de nieuwe netwerkactie 8% korting op geselecteerde producten. De 2400 AC+ en 2400 Pro zijn uitgesloten. Controleer de gekozen Mix-uitvoering en korting bij afrekenen; we rekenen hier geen vaste setprijs voor.</p>
-      <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-zendure-mix&amp;dl=products%2Fsolarflow-mix-series" target="_blank" rel="sponsored nofollow noopener">Vergelijk Zendure Mix-modellen →</a>
+      <div>
+        <p class="deal-type">5,28 kWh · Set met uitbreiding</p>
+        <h4>Zendure AC+ met één AB3000L</h4>
+        <p>Kies de 2400 AC+ van 2,4 kWh én de module van 2,88 kWh. Vraag wanneer de hele set en meter geleverd worden. <span data-offer-until="2026-12-21T00:00:00+01:00" hidden>Zendure noemt 30–35 dagen voor de extra module. De setprijs alleen is te laag voor de subsidie in Flevoland.</span></p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price"><span data-offer-until="2026-12-21T00:00:00+01:00" hidden>€ 1.458</span></p>
+        <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-zendure-ac-plus-set&amp;dl=products%2Fzendure-solarflow-2400-ac-plus%3Fvariant%3D48055928520959" target="_blank" rel="sponsored nofollow noopener">Bekijk de AC+-set ↗</a>
+      </div>
     </article>
     <article class="deal-card">
-      <h4>EcoFlow STREAM AC 5000</h4>
-      <p class="deal-type">AC-opslag · 5,024 kWh</p>
-      <div data-offer-until="2026-12-16T00:00:00+01:00" hidden><p class="deal-price">€ 1.399</p><p>Basisuitvoering, prijs gecontroleerd op 12 december. Controleer meter, aansluiting en complete kosten.</p></div>
-      <p>EcoFlow markeert dit als nieuw model. De STREAM-code hieronder sluit nieuwe modellen uit; er is daarom geen extra 5% van deze prijs afgetrokken. Dit is geen DELTA-powerstation of vaste PowerOcean-installatie.</p>
-      <a class="deal-button" href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=subsidie-thuisbatterij-2027-overzicht__kerst2026-ecoflow-ac5000&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fproducts%2Fstream-ac-solar-battery" target="_blank" rel="sponsored nofollow noopener">Bekijk STREAM AC 5000 en levering →</a>
+      <div>
+        <p class="deal-type">8 kWh · Meerdere uitvoeringen</p>
+        <h4>Zendure SolarFlow Mix</h4>
+        <p>Kies tussen 3 en 4 kW vermogen. Laat vóór het bestellen bepalen welke aansluiting nodig is en wat installatie kost.</p>
+      </div>
+      <div class="deal-action">
+        <p class="deal-price">Prijs per uitvoering</p>
+        <a class="deal-button" href="https://glp8.net/c/?si=20779&amp;li=1881195&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-zendure-mix&amp;dl=products%2Fsolarflow-mix-series" target="_blank" rel="sponsored nofollow noopener">Bekijk Mix ↗</a>
+      </div>
     </article>
   </div>
-  <p class="deal-note" data-offer-until="2027-01-01T00:00:00+01:00" hidden><strong>Ook STREAM vergelijken?</strong> De actieve Awin-code <code>AFFSTREAM5%</code> geeft volgens de campagne 5% korting op de STREAM-serie, behalve op nieuwe modellen. Controleer of uw gekozen uitvoering meedoet en of combineren met andere aanbiedingen mogelijk is; die combinatie is hier niet bevestigd. <a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=subsidie-thuisbatterij-2027-overzicht__kerst2026-stream-code&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fpages%2Fecoflow-stream-plug-in-thuisbatterij" target="_blank" rel="sponsored nofollow noopener">Bekijk EcoFlow STREAM en de actuele totaalprijs →</a>. STREAM is geen DELTA-powerstation of vaste PowerOcean-installatie.</p>
-  <p class="deal-note" data-offer-until="2026-12-16T00:00:00+01:00" hidden><strong>Eneco-stroomklant met zonnepanelen?</strong> Eneco vermeldt de HomeWizard-batterij voor € 995 inclusief verzending en P1-meter, met € 200 klantkorting per batterij (maximaal vier). Het aanbod vereist een Eneco-stroomcontract en eigen zonnepanelen. Vraag de persoonlijke code aan via <a href="https://www.eneco.nl/energieproducten/thuisbatterij-kopen/" target="_blank" rel="noopener">het Eneco-aanbod</a>. Dit is een andere kooproute; stapeling met andere acties en affiliatevergoeding zijn niet bevestigd. Vergelijk bij een overstap ook het energiecontract. Deze stekkerbatterij kan niet meedoen aan Eneco's sturingsdiensten.</p>
-  <p class="deal-note"><strong>Controleer levering per onderdeel:</strong> de <a href="https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus" target="_blank" rel="noopener">AC+-productpagina</a> vermeldt voorraad voor de hoofdunit, 7–15 dagen voor de P1-meter en 30–35 dagen voor de AB3000L-module. De actievoorwaarden noemen voor de gratis P1 echter 20–30 dagen. Laat de termijn voor uw gekozen set bevestigen; onderdelen kunnen apart komen en een bestelbare set is niet altijd direct compleet leverbaar.</p>
-  <p class="deal-note"><strong>Advertentie:</strong> via deze links kunnen wij bij aankoop een vergoeding ontvangen, zonder meerkosten voor u. Voorraad, prijzen en acties kunnen eerder wijzigen. Cadeaus en eventuele installatiekosten zijn niet in de vergelijking meegerekend.</p>
-  <p class="deal-note" data-offer-until="2027-01-06T00:00:00+01:00" hidden>De kerstpromotie met KQ135 staat in het netwerk als actief t/m 5 januari 2027; de 2400 AC+ en 2400 Pro zijn uitgesloten. Controleer de deelnemende uitvoering en uiteindelijke korting vóór betalen.</p>
-  <p class="deal-note">Prijsbronnen: <a href="https://www.homewizard.com/nl/plug-in-battery/" target="_blank" rel="noopener">HomeWizard batterij</a> · <a href="https://www.homewizard.com/nl/shop/wi-fi-p1-meter/" target="_blank" rel="noopener">P1-meter</a> · <a href="https://www.zendure.nl/pages/sale" target="_blank" rel="noopener">Zendure kerstactie</a> · <a href="https://nl.ecoflow.com/products/stream-ac-solar-battery" target="_blank" rel="noopener">STREAM AC 5000</a>. <a href="/thuisbatterijen#batterij-aanbieders">Bekijk ook de verschillen tussen batterijtypen en aanbieders</a>.</p>
-<p class="deal-note">Andere optie: <a href="https://partners.nextenergy.nl/c/?si=17689&amp;li=1765747&amp;wi=419918&amp;ws=subsidie-thuisbatterij-2027-overzicht__bf2026-nextenergy-alternatief&amp;dl=smart-home%2Fplug-in-batterij-kopen" target="_blank" rel="sponsored nofollow noopener">NextEnergy stekkerbatterij</a>. De aangeboden terugverdiengarantie heeft contractvoorwaarden, waaronder een dynamisch stroomcontract bij NextEnergy. Vergelijk ook die contractkosten.</p>
+  <p class="deal-note" data-offer-until="2027-01-06T00:00:00+01:00" hidden><strong>Zendure</strong> · Code <code>KQ135</code> geeft t/m 5 januari 2027 8% korting op geselecteerde producten. De 2400 AC+ en 2400 Pro zijn uitgesloten. Controleer uw uitvoering bij het afrekenen.</p>
+  <p class="deal-note" data-offer-until="2027-01-01T00:00:00+01:00" hidden><strong>EcoFlow</strong> · Code <code>AFFSTREAM5%</code> geeft 5% korting op deelnemende modellen uit de <a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=subsidie-thuisbatterij-2027-overzicht__kerst2026-stream-code&amp;ued=https%3A%2F%2Fnl.ecoflow.com%2Fpages%2Fecoflow-stream-plug-in-thuisbatterij" target="_blank" rel="sponsored nofollow noopener">STREAM-serie (advertentie)</a>. Nieuwe modellen zijn uitgesloten. Reken voor de AC 5000 daarom zonder deze korting.</p>
+<p class="deal-note">Ook met stekker · <a href="https://www.nextenergy.nl/smart-home/plug-in-batterij-kopen">NextEnergy 2,1 kWh met P1-meter</a> (rechtstreekse link). De terugverdiengarantie vraagt onder meer een dynamisch stroomcontract bij NextEnergy. Vergelijk ook die contractkosten.</p>
+  <p class="deal-note">In Flevoland tellen zowel de totale opslag als de kosten exclusief btw. <a href="#flevoland">Controleer uw offerte met de subsidiecheck</a>.</p>
+  <p class="deal-note" data-offer-until="2026-12-21T00:00:00+01:00" hidden>Prijsbronnen · <a href="https://www.homewizard.com/nl/plug-in-battery/">HomeWizard</a> · <a href="https://www.homewizard.com/nl/shop/wi-fi-p1-meter/">P1-meter</a> · <a href="https://www.zendure.nl/products/zendure-solarflow-2400-ac-plus">Zendure AC+</a> · <a href="https://www.zendure.nl/pages/sale">Zendure actie</a> · <a href="https://nl.ecoflow.com/products/stream-ac-solar-battery">EcoFlow</a></p>
+  <p class="deal-note"><a href="/thuisbatterijen#batterij-aanbieders">Bekijk de verschillen in aansluiting en benodigdheden →</a></p>
 </section>
 <!-- battery-offers:end -->
     <h2>Vaste opslag: vraag een complete offerte</h2>
@@ -395,7 +438,7 @@
 </main>
 <footer>
   <div class="footer-inner">
-    <span class="footer-logo">Saldering<span>Update</span>.nl</span>
+    <span class="footer-logo">Salderings<span>Update</span></span>
     <nav class="footer-links">
       <a href="/">Home</a>
       <a href="/subsidies">Subsidies</a>

@@ -39,7 +39,10 @@ periodes, blokkades, testklikken en telmethoden kunnen verschillen.
 
 `calculator_used` wordt op productie eenmaal per rekentool per paginalading
 verstuurd nadat een geldig resultaat is getoond. `calculator_name` is `home`
-of `impact-detail`. Aanpassingen aan de schuifregelaar tellen niet opnieuw.
+voor de snelle schatting, `impact-detail` voor de uitgebreide rekentool en
+`flevoland` voor de subsidiecheck. De laatste telt ook geldige berekeningen
+die € 0 opleveren. Offertebedrag en capaciteit worden niet meegestuurd.
+Aanpassingen aan de schuifregelaar tellen niet opnieuw.
 De extra gebruiksmeting stuurt geen verbruiksgegevens, paneelaantallen of
 berekende bedragen mee. Lokale en previewberekeningen tellen niet mee.
 Dit wijzigt de telwijze ten opzichte van de oorspronkelijke homepagecode,

@@ -35,8 +35,8 @@ CHANGES: dict[str, tuple[str, str]] = {
     # 1.292 vertoningen, positie 5,7, CTR 2,4% — de belangrijkste pagina van de site
     "articles/2026-04-28-subsidie-thuisbatterij-2027-overzicht.html": (
         "Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf",
-        "Geen ISDE voor thuisbatterijen. Controleer lokale regelingen en voorwaarden voor "
-        "btw-teruggaaf; vergelijk complete sets en energiecontracten.",
+        "Geen ISDE voor thuisbatterijen. Flevoland opent op 12 januari 2027 om 09.00 uur. "
+        "Bereken uw mogelijke subsidie tot € 1.250 en bekijk de btw-regels.",
     ),
     # 2.408 vertoningen (meer dan de helft van de site), positie 12,3, CTR 1,1%
     "contracten.html": (
@@ -53,8 +53,8 @@ CHANGES: dict[str, tuple[str, str]] = {
     # 367 vertoningen, positie 7,9 — homepage, houdt de merknaam
     "index.html": (
         "Salderingsregeling 2027: laatste nieuws en wat het u kost",
-        "De salderingsregeling stopt op 1 januari 2027 — geen afbouw, maar een harde stop. "
-        "Actueel nieuws, wat het u per jaar kost en wat u nu nog kunt regelen.",
+        "Vanaf 1 januari 2027 vervalt salderen. Bereken het verschil op uw jaarrekening en "
+        "vergelijk energiecontracten, terugleverkosten en thuisbatterijen.",
     ),
     # 123 vertoningen, positie 6,0, CTR 6,5% — presteert al goed, titel alleen inkorten
     "articles/2026-04-09-impact-saldering-berekenen-hoeveel-verlies-ik.html": (

@@ -9,7 +9,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-YVNKE5E8EF');
+      if (['salderingsupdate.nl', 'www.salderingsupdate.nl'].includes(window.location.hostname)) {
+        gtag('config', 'G-YVNKE5E8EF');
+      }
     </script>
 <script defer src="/assets/affiliate-config.js"></script>
 <script defer src="/assets/affiliate-tracking.js"></script>
@@ -332,26 +334,21 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/wegwijzer.css">
 </head>
 <body>
-<div class="breaking">
-  <div class="breaking-inner">
-    <span class="breaking-label">Let op</span>
-    Salderingsregeling stopt op 1 januari 2027 geen afbouw, maar een harde stop
-  </div>
-</div>
 <header class="masthead">
   <div class="masthead-inner">
     <div class="masthead-date" id="today-date"></div>
     <div class="masthead-logo">
       <a href="/">
-        <span class="logo-wordmark">Saldering<span class="logo-sun">Update</span></span>
-        <span class="logo-tagline">Actueel nieuws voor zonnepaneel-eigenaren</span>
+        <span class="logo-wordmark">Salderings<span class="logo-sun">Update</span></span>
+        <span class="logo-tagline">Nieuws en advies over zonnestroom</span>
       </a>
     </div>
   </div>
 </header>
-<nav class="nav-bar">
+<nav class="nav-bar" aria-label="Hoofdnavigatie">
   <div class="nav-inner">
     <a href="/nieuws" class="active">Nieuws</a>
     <a href="/regelgeving">Regelgeving</a>
@@ -398,9 +395,9 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
   <div class="stream-content">
     <span class="stream-cat batterij">Thuisbatterijen</span>
     <h3>Subsidie thuisbatterij 2027: regelingen en btw-teruggaaf</h3>
-    <p class="stream-excerpt">Geen ISDE voor thuisbatterijen. Lees het verschil tussen subsidie, btw-teruggaaf en de nieuwe netvergoeding; vergelijk actuele aankoopacties en contractvoorwaarden.</p>
+    <p class="stream-excerpt">Geen ISDE voor thuisbatterijen. Flevoland opent op 12 januari 2027 om 09.00 uur. Bereken uw mogelijke subsidie tot € 1.250 en bekijk de btw-regels.</p>
   </div>
-  <div class="stream-date" style="writing-mode:horizontal-tb;transform:none;white-space:normal;max-width:150px;">Gepubliceerd: 28 april 2026<br>Bijgewerkt op <time datetime="2026-12-07">7 december 2026</time></div>
+  <div class="stream-date" style="writing-mode:horizontal-tb;transform:none;white-space:normal;max-width:150px;">Gepubliceerd: 28 april 2026<br>Bijgewerkt op <time datetime="2026-12-16">16 december 2026</time></div>
 </a>
 <a class="stream-article" href="/articles/2026-04-14-thuisbatterij-huren-of-kopen">
   <div class="stream-content">
@@ -562,7 +559,7 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
 
 <footer>
   <div class="footer-inner">
-    <span class="footer-logo">Saldering<span>Update</span>.nl</span>
+    <span class="footer-logo">Salderings<span>Update</span></span>
     <span>Geen financieel advies · raadpleeg altijd uw installateur of energieleverancier</span>
     <div class="footer-links">
       <a href="/privacy">Privacy</a>

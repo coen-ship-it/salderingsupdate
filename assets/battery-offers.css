@@ -1,17 +1,25 @@
-.battery-deals{scroll-margin-top:5rem;margin:1.5rem 0;padding:1.25rem;border:1px solid #e4d4a0;border-radius:8px;background:#fffaf0;color:#1a1a18}
-.battery-deals[hidden],.battery-deals [hidden]{display:none!important}
-.battery-deals .deal-label{font-size:.75rem;font-weight:700;letter-spacing:.035em;color:#62542b;margin:0 0 .5rem}
-.battery-deals #deal-heading{font-family:Georgia,serif;font-size:1.35rem;line-height:1.25;margin:0 0 .75rem;border:0;padding:0}
-.battery-deals p{font-size:.9rem;line-height:1.6;margin:0 0 .85rem}
-.deal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
-.deal-card{display:flex;flex-direction:column;min-width:0;background:#fff;padding:1rem;border:1px solid #e5e0d5;border-radius:6px}
-.deal-card h3,.deal-card h4{font-family:inherit;font-size:1rem;line-height:1.35;margin:0 0 .4rem}
-.deal-card .deal-type{font-size:.78rem;color:#595951}
-.deal-card .deal-price{font-size:1.5rem;line-height:1.3;font-weight:800;margin:.2rem 0 .75rem}
-.deal-card code{font-size:1rem;color:#1a1a18;background:#fff0bf;padding:.1rem .3rem;border-radius:3px}
-.battery-deals .deal-button{display:block;margin-top:auto;padding:.65rem .8rem;background:#f2c94c;color:#191910;font-size:.85rem;font-weight:700;line-height:1.4;text-decoration:none;border-radius:4px}
-.battery-deals a:focus-visible{outline:3px solid #1a1a18;outline-offset:3px}
-.battery-deals .deal-button:hover{background:#e9bc33}
-.battery-deals .deal-note{font-size:.76rem;color:#555148;line-height:1.6;margin:.7rem 0 0}
-.battery-deals .deal-note a{text-decoration:underline;color:inherit}
-@media(max-width:900px){.deal-list{grid-template-columns:1fr}.deal-card .deal-button{margin-top:.35rem}.battery-deals{padding:1rem}}
+.battery-deals{scroll-margin-top:5rem;margin:2rem 0;padding:clamp(1rem,3vw,1.7rem);background:#f1f5ef;border:1px solid #d6e2d9;border-radius:14px;color:#183932;container:deals / inline-size}
+.battery-deals [hidden]{display:none!important}
+.battery-deals #deal-heading{font:700 1.5rem/1.26 'Playfair Display',Georgia,serif;margin:0 0 .75rem;border:0;padding:0;color:#123d36}
+.battery-deals p{font-size:.95rem;line-height:1.55;margin:0 0 .75rem}
+.battery-deals .deal-note,.battery-deals .deal-label{font-size:.86rem;color:#374f47;line-height:1.55;margin:.8rem 0 0}
+.battery-deals .deal-label{padding-left:.8rem;border-left:3px solid #dc9a2c}
+.battery-deals a{color:#075b50;text-decoration:underline;text-underline-offset:.18em}
+.deal-list{display:grid;gap:.65rem;margin:1.1rem 0}
+.deal-card{display:grid;grid-template-columns:minmax(0,1fr) 11rem;align-items:center;gap:1.2rem;background:white;padding:1.1rem;border:1px solid #d6e2d9;border-radius:10px}
+.deal-card h3,.deal-card h4{font:700 1.12rem/1.35 'Playfair Display',Georgia,serif;color:#14352f;margin:.28rem 0 .45rem}
+.deal-card p{font-size:.9rem;line-height:1.5;margin:0}
+.deal-card .deal-type{font:700 .8rem/1.4 system-ui,sans-serif;color:#146452}
+.deal-action{text-align:center}
+.deal-card .deal-price{font:700 1.28rem/1.25 'Playfair Display',Georgia,serif;letter-spacing:-.02em}
+.deal-action .deal-button{display:block;color:white;text-decoration:none;background:#105a4d;font:600 .85rem/1.35 system-ui,sans-serif;border-radius:7px;padding:.82rem .4rem;margin-top:.65rem}
+.deal-action .deal-button:hover{color:white;background:#103d35}
+.battery-deals a:focus-visible{outline:3px solid #14352f;outline-offset:3px}
+.battery-deals code{font-size:.93rem;color:#183932;background:#ffedc5;padding:.1rem .25rem;border-radius:4px}
+@media(max-width:720px){.battery-deals{scroll-margin-top:1rem}}
+@container deals (max-width: 33rem){
+  .deal-card{grid-template-columns:minmax(0,1fr);gap:.8rem;padding:1rem}
+  .deal-action{text-align:left}
+  .deal-action .deal-button{text-align:center}
+  .deal-price:has([hidden])+.deal-button{margin-top:0}
+}
