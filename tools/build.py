@@ -49,6 +49,10 @@ def content_hash(path: Path) -> str:
     text = re.sub(r'"dateModified":\s*"[^"]*"', "", text)
     # Measurement-only changes are not a fresh editorial update for Google.
     text = re.sub(r'<script defer src="/assets/affiliate-(?:config|tracking)\.js"></script>\n', "", text)
+    # Een aanpassing van de gedeelde navigatie is geen revisie van alle artikelen.
+    text = re.sub(r'<a href="#hoofdinhoud" class="skip-main">.*?<nav class="nav-bar"[^>]*>.*?</nav>',
+                  "", text, count=1, flags=re.S)
+    text = re.sub(r'<footer>.*?</footer>', "", text, count=1, flags=re.S)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 

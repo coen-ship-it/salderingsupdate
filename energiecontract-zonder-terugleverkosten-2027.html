@@ -9,7 +9,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-YVNKE5E8EF');
+      if (['salderingsupdate.nl', 'www.salderingsupdate.nl'].includes(window.location.hostname)) {
+        gtag('config', 'G-YVNKE5E8EF');
+      }
     </script>
 <title>Energiecontract zonder terugleverkosten 2027 vergelijken</title>
 <meta name="description" content="Vergelijk contracten zonder aparte terugleverkosten voor 2027. Beoordeel ook terugleververgoeding, vaste kosten en dynamische prijsrisico's.">
@@ -38,25 +40,7 @@ a{color:inherit;text-decoration:none}
 .fade-2{animation:fadeUp .6s .12s ease both}
 .fade-3{animation:fadeUp .6s .24s ease both}
 .fade-4{animation:fadeUp .6s .36s ease both}
-/* BREAKING */
-.breaking{background:var(--danger);color:var(--white);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 0;text-align:center;animation:slideDown .4s ease both}
-.breaking-inner{display:flex;align-items:center;justify-content:center;gap:1rem;max-width:1200px;margin:0 auto;padding:0 1.5rem}
-.breaking-label{background:var(--white);color:var(--danger);padding:2px 8px;border-radius:2px;font-size:.7rem;font-weight:700;letter-spacing:.1em;flex-shrink:0}
-/* MASTHEAD */
-.masthead{background:var(--white);border-bottom:3px solid var(--black);padding:0 1.5rem;animation:slideDown .5s .05s ease both}
-.masthead-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.25rem 0 1rem;gap:1rem}
-.masthead-date{font-size:.75rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.masthead-logo{text-align:center}
-.logo-wordmark{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--black);display:block}
-.logo-sun{color:var(--sun)}
-.logo-tagline{font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px;display:block}
-.masthead-actions{display:flex;align-items:center;justify-content:flex-end;gap:1rem}
-/* NAV */
-.nav-bar{background:var(--black);padding:0 1.5rem}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex}
-.nav-inner a{color:rgba(255,255,255,.75);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;transition:color .15s,background .15s;display:block}
-.nav-inner a:hover,.nav-inner a.active{color:var(--white);background:rgba(255,255,255,.08)}
-.nav-inner a.active{border-bottom:2px solid var(--sun)}
+
 /* CATEGORY HERO */
 .cat-hero{background:var(--white);border-bottom:1px solid var(--rule);padding:2rem 1.5rem}
 .cat-hero-inner{max-width:1200px;margin:0 auto}
@@ -97,37 +81,26 @@ a{color:inherit;text-decoration:none}
 .source-list a{font-size:.8rem;color:var(--mid);display:flex;align-items:center;gap:6px;transition:color .15s}
 .source-list a:hover{color:var(--black)}
 .source-list a::before{content:'';width:4px;height:4px;background:var(--sun);border-radius:50%;flex-shrink:0}
-/* FOOTER */
-footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;font-size:.75rem;margin-top:3rem}
-.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--white);letter-spacing:-.02em}
-.footer-logo span{color:var(--sun)}
-.footer-links{display:flex;gap:1.5rem}
-.footer-links a{color:rgba(255,255,255,.4);transition:color .15s}
-.footer-links a:hover{color:var(--white)}
+
 /* RESPONSIVE */
 @media(max-width:900px){
   .content-grid{grid-template-columns:1fr}
-  .masthead-inner{grid-template-columns:1fr;text-align:center}
-  .masthead-date{display:none}
-  .masthead-actions{justify-content:center}
+
 }
 @media(max-width:600px){
   .stream-article{grid-template-columns:1fr}
   .stream-date{writing-mode:horizontal-tb;transform:none}
-  .nav-inner{overflow-x:auto}
-  .nav-inner a{padding:11px 12px;font-size:.72rem}
+
 }
 .btn-affiliate{display:inline-block;background:var(--sun);color:var(--black);padding:.5rem 1rem;border-radius:4px;font-weight:700;font-size:.82rem;margin:.25rem 0}
 .btn-affiliate:hover{opacity:.85}
 
-.content-grid>*{min-width:0}.nav-inner{overflow-x:auto}.nav-inner a{flex-shrink:0;white-space:nowrap}
+.content-grid>*{min-width:0}
 .guide-section{border-bottom:1px solid var(--rule);padding-bottom:1.5rem;margin-bottom:2rem}
 .guide-section h2{font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1.3;letter-spacing:0;margin:1.75rem 0 .85rem}
 .guide-section p{margin-bottom:1rem}.guide-section a{color:var(--green);text-decoration:underline}
 .guide-section ul,.guide-section ol{margin:1rem 0 1rem 1.25rem}.guide-section li{margin:.5rem 0}
 .guide-section details{padding:.85rem 0;border-top:1px solid var(--rule)}.guide-section summary{cursor:pointer;font-weight:600}.guide-section details p{margin:.75rem 0 0}.guide-note{font-size:.78rem;color:var(--mid)}
-
 
         :root{--border:var(--rule)}
 
@@ -139,7 +112,7 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
 .compare-band .compare-band-note{font-size:.75rem;color:var(--mid);margin:.8rem 0 0}
 @media(max-width:600px){.compare-band-links{display:grid;grid-template-columns:1fr}.compare-band-links a{text-align:center}}
 
-        .content-grid>*{min-width:0}.nav-inner{overflow-x:auto}.nav-inner a{flex-shrink:0;white-space:nowrap}
+        .content-grid>*{min-width:0}
         .guide-section{border-bottom:1px solid var(--rule);padding:0 0 1.75rem;margin:0 0 1.75rem}
         .guide-section h2{font-family:'Playfair Display',serif;font-size:1.4rem;margin:1.25rem 0 .8rem;line-height:1.3;letter-spacing:0}
         .guide-section h3{font-size:1.05rem;margin:1.1rem 0 .5rem;letter-spacing:0}
@@ -186,37 +159,37 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
 </script>
 <script defer src="/assets/affiliate-config.js"></script>
 <script defer src="/assets/affiliate-tracking.js"></script>
+<link rel="stylesheet" href="/assets/wegwijzer.css">
 </head>
 <body>
-<div class="breaking">
-  <div class="breaking-inner">
-    <span class="breaking-label">Let op</span>
-    Salderingsregeling stopt op 1 januari 2027 geen afbouw, maar een harde stop
-  </div>
-</div>
+<a href="#hoofdinhoud" class="skip-main">Direct naar de inhoud</a>
 <header class="masthead">
   <div class="masthead-inner">
     <div class="masthead-date" id="today-date"></div>
+    <script>
+      document.getElementById('today-date').textContent = new Date().toLocaleDateString('nl-NL', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam'
+      });
+    </script>
     <div class="masthead-logo">
-      <a href="/">
-        <span class="logo-wordmark">Saldering<span class="logo-sun">Update</span></span>
-        <span class="logo-tagline">Actueel nieuws voor zonnepaneel-eigenaren</span>
-      </a>
+      <a href="/" class="logo-wordmark">Salderings<span>Update</span></a>
+      <span class="logo-tagline">Nieuws en advies over zonnestroom</span>
     </div>
   </div>
 </header>
-<nav class="nav-bar">
+<nav class="nav-bar" aria-label="Hoofdnavigatie">
   <div class="nav-inner">
     <a href="/nieuws">Nieuws</a>
     <a href="/regelgeving">Regelgeving</a>
     <a href="/thuisbatterijen">Thuisbatterijen</a>
     <a href="/subsidies">Subsidies</a>
-    <a href="/contracten" class="active">Contracten</a>
-            <a href="/terugleverkosten">Terugleverkosten</a>
+    <a href="/contracten" class="active" aria-current="true">Contracten</a>
+    <a href="/terugleverkosten">Terugleverkosten</a>
     <a href="/faq">FAQ</a>
   </div>
 </nav>
-<div class="cat-hero"><div class="cat-hero-inner"><h1>Energiecontract zonder terugleverkosten 2027 vergelijken</h1><p>Geen aparte terugleverkosten is één onderdeel van een aanbod. Vergelijk het saldo van alle kosten en vergoedingen met uw eigen teruglevering.</p></div></div>
+
+<div id="hoofdinhoud" tabindex="-1" class="cat-hero"><div class="cat-hero-inner"><h1>Energiecontract zonder terugleverkosten 2027 vergelijken</h1><p>Geen aparte terugleverkosten is één onderdeel van een aanbod. Vergelijk het saldo van alle kosten en vergoedingen met uw eigen teruglevering.</p></div></div>
 <main class="page-wrap"><section class="guide-section prose"><p class="guide-note">Gecontroleerd op 12 oktober 2026</p>
 <h2>Waar vindt u een passend aanbod?</h2>
 <p>Gebruik een vergelijking voor huishoudens met zonnepanelen en controleer de ingangsdatum. Vul netafname en teruglevering in aan de hand van uw jaarafrekening. Kies daarna een aanbod zonder aparte terugleverkosten en leg het naast een andere contractvorm. Bewaar van beide aanbiedingen het tarievenblad en de voorwaarden. Een algemene leverancierslijst is geen garantie dat ieder product van die leverancier dezelfde kosten heeft.</p>
@@ -241,22 +214,19 @@ footer{background:var(--black);color:rgba(255,255,255,.4);padding:2.5rem 1.5rem;
 
 <h2>Vergelijk passende aanbieders</h2><div class="guide-ads"><a class="btn-affiliate" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=energiecontract-zonder-terugleverkosten-2027__energiekiezer_geen_terugleverkoste&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen%2Fzonder-terugleverkosten" target="_blank" rel="sponsored nofollow noopener">Zonder terugleverkosten vergelijken &rarr;</a><a class="btn-affiliate" href="https://www.awin1.com/cread.php?awinmid=8520&amp;awinaffid=2848379&amp;clickref=energiecontract-zonder-terugleverkosten-2027__gaslicht&amp;ued=https%3A%2F%2Fwww.gaslicht.com%2Fenergievergelijken" target="_blank" rel="sponsored nofollow noopener">Alle energiecontracten vergelijken &rarr;</a></div><p class="guide-note">Advertentie: bij een aankoop of overstap via deze links kunnen wij een vergoeding ontvangen, zonder meerkosten voor u.</p></section>
 <p class="guide-note">Lees ook <a href="/regelgeving">de regels voor 2027</a>, <a href="/subsidies">het subsidieoverzicht</a> en <a href="/nieuws">het nieuwsarchief</a>.</p></main>
+
 <footer>
   <div class="footer-inner">
-    <span class="footer-logo">Saldering<span>Update</span>.nl</span>
-    <span>Geen financieel advies · raadpleeg altijd uw installateur of energieleverancier</span>
-    <div class="footer-links">
-      <a href="/privacy">Privacy</a>
+    <a class="footer-logo" href="/">Salderings<span>Update</span>.nl</a>
+    <nav class="footer-links" aria-label="Over deze website">
+      <a href="/#calculator">Rekentool</a>
       <a href="/over-ons">Over ons</a>
-            <a href="mailto:info@salderingsupdate.nl">Contact</a>
-      <a href="/#over-ons">Over&nbsp;ons</a>
-    </div>
+      <a href="/privacy">Privacy en advertenties</a>
+      <a href="mailto:info@salderingsupdate.nl">Contact</a>
+    </nav>
+    <p class="footer-text">De berekeningen zijn indicaties. Vraag uw installateur of energieleverancier om advies voor uw situatie.</p>
   </div>
 </footer>
-<script>
-  const d = new Date();
-  const months = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
-  document.getElementById('today-date').textContent = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
-</script>
+
 </body>
 </html>

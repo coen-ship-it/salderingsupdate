@@ -9,7 +9,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-YVNKE5E8EF');
+      if (['salderingsupdate.nl', 'www.salderingsupdate.nl'].includes(window.location.hostname)) {
+        gtag('config', 'G-YVNKE5E8EF');
+      }
     </script>
     <meta name="description" content="Het kabinet koos voor een abrupte stop in 2027 in plaats van gefaseerde afbouw. Hoe is die politieke beslissing tot stand gekomen en wat betekent het?">
     <meta name="robots" content="index, follow">
@@ -29,21 +31,7 @@
         html{scroll-behavior:smooth}
         body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
         a{color:inherit;text-decoration:none}
-        .breaking{background:var(--danger);color:var(--white);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:9px 0;text-align:center}
-        .breaking-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:center;gap:10px}
-        .breaking-label{background:var(--white);color:var(--danger);padding:2px 8px;border-radius:2px;font-size:.7rem;font-weight:700;letter-spacing:.1em;flex-shrink:0}
-        .masthead{background:var(--cream);border-bottom:3px double var(--black);padding:.75rem 0}
-        .masthead-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
-        .masthead-date{font-size:.75rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-        .masthead-logo{text-align:center}
-        .logo-wordmark{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--black);display:block}
-        .logo-wordmark span{color:var(--sun)}
-        .logo-tagline{font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px;display:block}
-        .masthead-actions{display:flex;justify-content:flex-end}
-        .nav-bar{background:var(--black);position:sticky;top:0;z-index:100}
-        .nav-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:0}
-        .nav-inner a{color:rgba(255,255,255,.75);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;transition:color .15s,background .15s;display:block}
-        .nav-inner a:hover,.nav-inner a.active{color:var(--white);background:rgba(255,255,255,.1)}
+
         .article-wrap{max-width:720px;margin:0 auto;padding:2rem 1.5rem 4rem}
         .article-back{display:inline-block;margin-bottom:1.5rem;color:var(--sun);font-size:.82rem;font-weight:600;text-decoration:none;letter-spacing:.04em;text-transform:uppercase}
         .article-back:hover{text-decoration:underline}
@@ -80,15 +68,8 @@
         .disclaimer{margin-top:1.5rem;background:#fff8ec;border:1px solid #f5dfa8;border-radius:4px;padding:.85rem 1rem;font-size:.82rem;color:#7a5c00;font-style:italic}
         .btn-affiliate{display:inline-block;background:var(--sun);color:var(--black);padding:.6rem 1.2rem;border-radius:4px;font-weight:700;font-size:.9rem;margin-top:.75rem}
         .btn-affiliate:hover{opacity:.85}
-        footer{background:var(--black);color:rgba(255,255,255,.7);padding:2rem 0;margin-top:3rem}
-        .footer-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center}
-        .footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--white)}
-        .footer-logo span{color:var(--sun)}
-        .footer-text{font-size:.78rem;letter-spacing:.02em}
-        .footer-links{display:flex;gap:1.5rem;font-size:.78rem}
-        .footer-links a{color:rgba(255,255,255,.5)}
-        .footer-links a:hover{color:var(--white)}
-        @media(max-width:640px){.masthead-inner{grid-template-columns:1fr;text-align:center}.masthead-date{display:none}.masthead-actions{justify-content:center}.article-wrap{padding:1.25rem 1rem 3rem}.article-header h1{font-size:1.3rem}.vergelijk-tabel{font-size:.78rem}.vergelijk-tabel th,.vergelijk-tabel td{padding:.4rem .5rem}}
+
+        @media(max-width:640px){.article-wrap{padding:1.25rem 1rem 3rem}.article-header h1{font-size:1.3rem}.vergelijk-tabel{font-size:.78rem}.vergelijk-tabel th,.vergelijk-tabel td{padding:.4rem .5rem}}
         .article-related{margin-top:2.5rem;padding:1.25rem 1.5rem;background:var(--sun-bg);border-left:4px solid var(--sun)}
         .article-related h3{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;margin-bottom:.75rem;color:var(--black)}
         .article-related ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
@@ -190,39 +171,37 @@
 </script>
 <script defer src="/assets/affiliate-config.js"></script>
 <script defer src="/assets/affiliate-tracking.js"></script>
+<link rel="stylesheet" href="/assets/wegwijzer.css">
 </head>
 <body>
-    <div class="breaking">
-        <div class="breaking-inner">
-            <span class="breaking-label">Let op</span>
-            Salderingsregeling stopt op 1 januari 2027, geen afbouw maar een harde stop
-        </div>
+<a href="#hoofdinhoud" class="skip-main">Direct naar de inhoud</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-date" id="today-date"></div>
+    <script>
+      document.getElementById('today-date').textContent = new Date().toLocaleDateString('nl-NL', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam'
+      });
+    </script>
+    <div class="masthead-logo">
+      <a href="/" class="logo-wordmark">Salderings<span>Update</span></a>
+      <span class="logo-tagline">Nieuws en advies over zonnestroom</span>
     </div>
+  </div>
+</header>
+<nav class="nav-bar" aria-label="Hoofdnavigatie">
+  <div class="nav-inner">
+    <a href="/nieuws">Nieuws</a>
+    <a href="/regelgeving" class="active" aria-current="true">Regelgeving</a>
+    <a href="/thuisbatterijen">Thuisbatterijen</a>
+    <a href="/subsidies">Subsidies</a>
+    <a href="/contracten">Contracten</a>
+    <a href="/terugleverkosten">Terugleverkosten</a>
+    <a href="/faq">FAQ</a>
+  </div>
+</nav>
 
-    <header class="masthead">
-        <div class="masthead-inner">
-            <div class="masthead-date" id="today-date"></div>
-            <div class="masthead-logo">
-                <a href="/" class="logo-wordmark">Saldering<span>Update</span></a>
-                <span class="logo-tagline">Actueel nieuws voor zonnepaneel-eigenaren</span>
-            </div>
-        </div>
-    </header>
-
-    <nav class="nav-bar">
-        <div class="nav-inner">
-            <a href="/nieuws">Nieuws</a>
-            <a href="/regelgeving">Regelgeving</a>
-            <a href="/thuisbatterijen">Thuisbatterijen</a>
-            <a href="/subsidies">Subsidies</a>
-            <a href="/contracten">Contracten</a>
-<a href="/terugleverkosten">Terugleverkosten</a>
-            <a href="/faq">FAQ</a>
-        </div>
-    </nav>
-
-    <div class="article-wrap">
-        <a href="/" class="article-back">← Terug naar overzicht</a>
+    <main id="hoofdinhoud" class="article-wrap">
         <nav class="crumbs" aria-label="Kruimelpad">
 <a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/regelgeving">Regelgeving</a> <span aria-hidden="true">›</span> <span aria-current="page">Afbouwplan van tafel: hoe is deze politieke beslissing tot stand gekomen?</span>
 </nav>
@@ -253,17 +232,15 @@
 <h2>Wat betekent dit voor zonnepaneel-eigenaren?</h2>
 <p>Wat de besluitvorming verder compliceert, is dat de politiek ook in 2025 nog niet volledig stil stond. Verschillende Kamermoties vroegen om aanvullende bescherming voor huishoudens die zonnepanelen hadden aangeschaft vóór een bepaalde peildatum. Hoewel deze moties uiteindelijk niet tot wetgeving leidden, illustreren ze hoe gevoelig het dossier politiek gezien nog steeds is. Voor consumenten is de belangrijkste les: reken niet op verdere uitstel en begin nu met uw voorbereiding op het nieuwe systeem dat per 2027 van kracht wordt.</p>
 </div>
-<div style="background:var(--black);color:var(--white);padding:1.25rem;margin:1.5rem 0;border-top:3px solid var(--sun)">
-  <p style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:.75rem">Slimmer omgaan met uw zonnestroom?</p>
-  <div style="display:flex;flex-wrap:wrap;gap:.75rem">    <a href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__body&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen" class="btn-affiliate" target="_blank" rel="noopener sponsored">Energiekiezer NL →</a>
-    <a href="https://www.awin1.com/cread.php?awinmid=65020&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__body&amp;ued=https%3A%2F%2Fwww.overstappen.nl%2Fenergie%2F" class="btn-affiliate" target="_blank" rel="noopener sponsored">Overstappen NL →</a>
-    <a href="https://www.awin1.com/cread.php?awinmid=8520&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__body&amp;ued=https%3A%2F%2Fwww.gaslicht.com%2Fenergievergelijken" class="btn-affiliate" target="_blank" rel="noopener sponsored">Gaslicht.com →</a>
-    <a href="https://www.awin1.com/cread.php?awinmid=85163&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__body&amp;ued=https%3A%2F%2Fwww.coolblue.nl%2Fenergiecontracten%2Fbereken-maandbedrag" class="btn-affiliate" target="_blank" rel="noopener sponsored">Coolblue Energie →</a>
-    <a href="https://www.awin1.com/cread.php?awinmid=123332&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__body&amp;ued=https%3A%2F%2Fwww.ecoflow.com%2Fnl%2Fseries%2Fhome-battery" class="btn-affiliate" target="_blank" rel="noopener sponsored">EcoFlow thuisbatterij →</a>
-    <a href="https://www.awin1.com/cread.php?awinmid=125964&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__body&amp;ued=https%3A%2F%2Fiallpowers.nl%2Fcollections%2Fbs-pro-energieopslag" class="btn-affiliate" target="_blank" rel="noopener sponsored">ALLPOWERS NL →</a>
+<aside class="choice" aria-label="Wat verandert er op uw jaarrekening?">
+  <h3>Wat verandert er op uw jaarrekening?</h3>
+  <p>Gebruik dezelfde jaarafname en teruglevering voor ieder aanbod. Controleer de looptijd en de kosten vanaf 1 januari 2027 voordat u kiest.</p>
+  <p class="choice-note"><strong>Advertentie</strong> · Via de externe links kunnen wij bij aankoop of overstap een vergoeding ontvangen. U betaalt daarvoor niets extra.</p>
+  <div class="choice-buttons">
+    <a class="choice-link" href="https://lt45.net/c/?si=9787&amp;li=1437653&amp;wi=419918&amp;ws=afbouwplan-van-tafel-politieke-beslissing__keuze-essent-vast&amp;dl=energie%2Fenergiecontract%2Fvast" target="_blank" rel="sponsored nofollow noopener">Bekijk vast bij Essent <span aria-hidden="true">↗</span></a>
+    <a class="choice-link" href="https://www.awin1.com/cread.php?awinmid=8520&amp;awinaffid=2848379&amp;clickref=afbouwplan-van-tafel-politieke-beslissing__keuze-gaslicht&amp;ued=https%3A%2F%2Fwww.gaslicht.com%2Fenergievergelijken" target="_blank" rel="sponsored nofollow noopener">Vergelijk bij Gaslicht <span aria-hidden="true">↗</span></a>
   </div>
-  <p style="font-size:.68rem;color:rgba(255,255,255,.35);margin-top:.75rem">* Affiliate links — geen meerkosten voor u.</p>
-</div>
+</aside>
 <div class="article-source"><strong>Bron:</strong> <a href="https://www.rijksoverheid.nl" rel="noopener" target="_blank">Rijksoverheid.nl</a></div>
 <div class="disclaimer">⚠️ Dit is geen financieel of juridisch advies raadpleeg altijd uw installateur of energieleverancier.</div>
     <div class="article-related">
@@ -274,25 +251,19 @@
     <li><a href="/articles/2026-02-10-redelijke-terugleververgoeding-acm">Redelijke terugleververgoeding: wat zegt de ACM?</a></li>
   </ul>
 </div>
-</div><!-- /.article-wrap -->
+</main><!-- /.article-wrap -->
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-logo">Saldering<span>Update</span>.nl</div>
-            <div class="footer-text">Geen financieel advies &middot; raadpleeg altijd uw installateur of energieleverancier</div>
-            <div class="footer-links">
-                <a href="/faq">FAQ</a>
-                <a href="/over-ons">Over ons</a>
-<a href="mailto:info@salderingsupdate.nl">Contact</a>
-            </div>
-        </div>
-    </footer>
-    <script>
-        const d=new Date();
-        const days=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
-        const months=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
-        const el=document.getElementById('today-date');
-        if(el) el.textContent=days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
-    </script>
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="/">Salderings<span>Update</span>.nl</a>
+    <nav class="footer-links" aria-label="Over deze website">
+      <a href="/#calculator">Rekentool</a>
+      <a href="/over-ons">Over ons</a>
+      <a href="/privacy">Privacy en advertenties</a>
+      <a href="mailto:info@salderingsupdate.nl">Contact</a>
+    </nav>
+    <p class="footer-text">De berekeningen zijn indicaties. Vraag uw installateur of energieleverancier om advies voor uw situatie.</p>
+  </div>
+</footer>
 </body>
 </html>
