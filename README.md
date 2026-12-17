@@ -1,5 +1,11 @@
 # salderingsupdate.nl
 
+De gedeelde huisstijl staat in `assets/wegwijzer.css`. Pas de navigatie,
+het logo en de voettekst aan in `tools/sync_layout.py` en voer daarna
+`python tools/sync_layout.py` uit. Het script werkt ook het artikelsjabloon
+bij. Nieuwe gidsen gebruiken dezelfde onderdelen via `tools/pagegen.py`.
+De tests controleren dat de pagina’s en het sjabloon overeenkomen.
+
 Werk de modelvergelijking op de batterij- en subsidiepagina tegelijk bij met
 `python tools/sync_battery_offers.py`. Controleer prijzen en levering bij de
 aanbieder en de codevoorwaarden in het netwerk. Pas daarna de bedragen, de

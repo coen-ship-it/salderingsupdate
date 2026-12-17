@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bouwt nieuwe sitepagina's met exact dezelfde vormgeving als de bestaande.
 
-De CSS, het masthead, de navigatie en de footer worden uit regelgeving.html
-gelezen, zodat een nieuwe pagina niet visueel gaat afwijken.
+Gedeelde navigatie en voettekst komen uit sync_layout. De aanvullende
+opmaak voor een gids wordt uit regelgeving.html gelezen.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools import lib
+from tools import lib, sync_layout
 from tools.sync_affiliate_tracking import SCRIPTS
 
 SOURCE = lib.SITE_DIR / "regelgeving.html"
@@ -22,7 +22,9 @@ GTAG = """    <!-- Google tag (gtag.js) -->
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-YVNKE5E8EF');
+      if (['salderingsupdate.nl', 'www.salderingsupdate.nl'].includes(window.location.hostname)) {
+        gtag('config', 'G-YVNKE5E8EF');
+      }
     </script>\n""" + SCRIPTS
 
 EXTRA_CSS = """
@@ -87,28 +89,16 @@ def _grab(pattern: str, html: str) -> str:
     return m.group(0)
 
 
-def chrome() -> dict[str, str]:
+def guide_styles() -> str:
     html = SOURCE.read_text(encoding="utf-8")
     style = _grab(r"<style>.*?</style>", html)
-    style = style.replace("</style>", EXTRA_CSS + "    </style>")
-    return {
-        "style": style,
-        "breaking": _grab(r'<div class="breaking">.*?</div>\s*</div>', html),
-        "masthead": _grab(r'<header class="masthead">.*?</header>', html),
-        "nav": _grab(r'<nav class="nav-bar">.*?</nav>', html),
-        "footer": _grab(r"<footer>.*?</footer>", html),
-        "script": _grab(r"<script>\s*const d = new Date\(\).*?</script>", html),
-    }
+    return style.replace("</style>", EXTRA_CSS + "    </style>")
 
 
 def page(*, path: str, title: str, description: str, body: str,
          schema: list[str], active: str = "") -> str:
-    c = chrome()
     url = f"{lib.BASE_URL}{path}"
-    # De nav komt uit regelgeving.html en heeft daar al een actief item staan.
-    nav = re.sub(r'\s*class="active"', "", c["nav"])
-    if active:
-        nav = nav.replace(f'<a href="{active}">', f'<a href="{active}" class="active">')
+    active = sync_layout.SECTIONS.get(path.strip("/"), active)
     schema_blocks = "\n".join(
         f'<script type="application/ld+json">\n{s}\n</script>' for s in schema)
     return f"""<!DOCTYPE html>
@@ -132,16 +122,14 @@ def page(*, path: str, title: str, description: str, body: str,
 <meta name="twitter:description" content="{description}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-{c["style"]}
+{guide_styles()}
+{sync_layout.CSS}
 {schema_blocks}
 </head>
 <body>
-{c["breaking"]}
-{c["masthead"]}
-{nav}
-{body}
-{c["footer"]}
-{c["script"]}
+{sync_layout.header(active)}
+{sync_layout.with_target(body)}
+{sync_layout.FOOTER}
 </body>
 </html>
 """

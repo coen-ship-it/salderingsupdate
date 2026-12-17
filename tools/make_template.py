@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools import lib
+from tools import lib, sync_layout
 
 BASE = lib.ARTICLES_DIR / "2026-03-01-terugleververgoeding-2026-vergelijking.html"
 OUT = lib.SITE_DIR / "artikel.html"
@@ -127,26 +127,16 @@ def main() -> int:
     html = sub_once(r'<div class="article-header">.*?</div>\s*</div>', HEADER, html, "kop")
     html = sub_once(r'<div class="summary">.*?</div>',
                     '<div class="summary">{{ summary }}</div>', html, "samenvatting")
-    html = sub_once(r'<div class="article-body">.*?</div>\s*(?=<div style="background:var\(--black\))',
-                    '<div class="article-body">\n{{ content_html }}\n</div>\n', html, "artikeltekst")
+    html = sub_once(r'<div class="article-body">.*?(?=<div class="article-source">)',
+                    '<div class="article-body">\n{{ content_html }}\n</div>\n{{ affiliate_block }}\n',
+                    html, "artikeltekst")
     html = sub_once(r'<div class="article-source">.*?</div>',
                     '<div class="article-source"><strong>Bron:</strong> '
                     '<a href="{{ source_url }}" rel="noopener nofollow" target="_blank">'
                     '{{ source_label }}</a></div>', html, "bron")
     html = sub_once(r'<div class="article-related">.*?</div>', RELATED, html, "gerelateerd")
 
-    # Affiliate-blok afslanken: twee knoppen in plaats van zes.
-    m = re.search(r'(<div style="background:var\(--black\);color:var\(--white\).*?)(</div>\s*</div>)',
-                  html, re.S)
-    if m:
-        block = m.group(0)
-        links = re.findall(r'<a href="[^"]*" class="btn-affiliate"[^>]*>.*?</a>', block, re.S)
-        if len(links) > 2:
-            for extra in links[2:]:
-                block = block.replace(extra, "")
-            block = re.sub(r"\n\s*\n", "\n", block)
-            html = html[:m.start()] + block + html[m.end():]
-
+    html = sync_layout.render(OUT, html)
     OUT.write_text(html, encoding="utf-8")
     print(f"artikel.html opnieuw gebouwd ({len(html)} tekens)")
     return 0

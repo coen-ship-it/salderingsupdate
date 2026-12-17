@@ -2,6 +2,24 @@
 window.SalderingsAffiliatePartners = [
   {
     "network": "daisycon",
+    "host": "lt45.net",
+    "path": "/c/",
+    "campaign": "9787",
+    "name": "Essent",
+    "publisher": "419918",
+    "domain": "essent.nl"
+  },
+  {
+    "network": "daisycon",
+    "host": "lt45.net",
+    "path": "/c/",
+    "campaign": "2036",
+    "name": "Vattenfall",
+    "publisher": "419918",
+    "domain": "vattenfall.nl"
+  },
+  {
+    "network": "daisycon",
     "host": "jf79.net",
     "path": "/c/",
     "campaign": "16978",

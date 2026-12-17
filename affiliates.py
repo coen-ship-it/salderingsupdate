@@ -35,6 +35,23 @@ DAISYCON_MEDIA = "419918"
 # 29 sep 2026; Daisycon-aanmeldstatus opnieuw gecontroleerd op 12 okt 2026.
 
 PARTNERS: dict[str, dict] = {
+    "essent_vast": {
+        "network": "daisycon",
+        "base": "https://lt45.net/c/",
+        "si": "9787",
+        "li": "1437653",
+        "name": "Essent",
+        "url": "https://www.essent.nl/energie/energiecontract/vast",
+    },
+    "vattenfall_zon": {
+        "network": "daisycon",
+        "base": "https://lt45.net/c/",
+        "si": "2036",
+        "li": "119986",
+        "name": "Vattenfall",
+        # Informatie over contracten met zonnepanelen, geen inschrijfformulier.
+        "url": "https://www.vattenfall.nl/zonnepanelen/energiecontract-met-zonnepanelen/",
+    },
     "frank_energie": {
         "network": "daisycon",
         "base": "https://jf79.net/c/",
@@ -118,6 +135,14 @@ PARTNERS: dict[str, dict] = {
         "name": "HomeWizard",
         "url": "https://www.homewizard.com/nl/plug-in-battery/",
         "fee": "Plug-In Battery: 4,2% (campagnevoorwaarden controleren)",
+    },
+    "homewizard_p1": {
+        "network": "daisycon",
+        "base": "https://partner.homewizard.com/c/",
+        "si": "18407",
+        "li": "1795784",
+        "name": "HomeWizard",
+        "url": "https://www.homewizard.com/nl/shop/wi-fi-p1-meter/",
     },
     "zendure": {
         "network": "daisycon",
@@ -290,6 +315,7 @@ _BLOCKS: dict[str, dict] = {
 # Welk blok hoort bij welke artikelcategorie (agent.py gebruikt dit voor
 # nieuwe artikelen). Categorie komt uit articles.json.
 CATEGORY_BLOCKS: dict[str, str] = {
+    "Thuisbatterijen": "batterij_kopen",
     "Batterijen": "batterij_kopen",
     "Thuisbatterij": "batterij_kopen",
     "Subsidies": "batterij_kopen",
@@ -316,9 +342,8 @@ def block(kind: str, slug: str, position: str = "body") -> str:
         "      <h3>%s</h3>\n"
         "      <p>%s</p>\n"
         "%s\n"
-        '      <p class="affiliate-note">Advertentie &middot; wij ontvangen een vergoeding '
-        "als je via deze links een contract afsluit of iets koopt. Dat kost jou niets extra "
-        "en heeft geen invloed op wat hierboven staat.</p>\n"
+        '      <p class="affiliate-note">Advertentie · Bij een aankoop of overstap via deze links '
+        "kunnen wij een vergoeding krijgen. U betaalt daarvoor niets extra.</p>\n"
         "    </aside>"
     ) % (kind, spec["title"], spec["intro"], buttons)
 
