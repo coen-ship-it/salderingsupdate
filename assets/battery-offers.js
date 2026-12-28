@@ -9,7 +9,7 @@
     });
     return next;
   }
-  function enableFilters(section) {
+  function enableFilters(section, doc) {
     var group = section.querySelector(".deal-filters");
     if (!group) return;
     var buttons = group.querySelectorAll("button[data-capacity]");
@@ -30,11 +30,20 @@
     buttons.forEach(function (button) {
       button.addEventListener("click", function () { select(button); });
     });
+    // Keep the native fragment link as a fallback without JavaScript.
+    doc.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || !event.target.closest) return;
+      var link = event.target.closest('a[href="#tijdelijke-batterijprijzen"]');
+      if (!link) return;
+      var choice = link.dataset.compare || "all";
+      select(Array.from(buttons).find(function (b) { return b.dataset.capacity === choice; }) || buttons[0]);
+    });
     select(buttons[0]);
     group.hidden = false;
   }
   function install(win, doc) {
-    doc.querySelectorAll(".battery-deals").forEach(enableFilters);
+    doc.querySelectorAll(".battery-deals").forEach(function (section) { enableFilters(section, doc); });
     function update() {
       var now = Date.now();
       var next = refresh(doc, now);

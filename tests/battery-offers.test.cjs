@@ -65,7 +65,11 @@ const buttons = ['all', 'small', 'large'].map(capacity => ({
 const group = {hidden:true, querySelectorAll:()=>buttons, querySelector:()=>status};
 const cards = [2400,2700,5024,5280,8000].map(storageWh=>({dataset:{storageWh}}));
 const panel = {querySelector:()=>group, querySelectorAll:()=>cards};
-const page = {querySelectorAll:sel=>sel === '.battery-deals' ? [panel] : [price]};
+let follow;
+const page = {
+  querySelectorAll:sel=>sel === '.battery-deals' ? [panel] : [price],
+  addEventListener(name, fn) { assert.equal(name, 'click'); follow = fn; }
+};
 install({setTimeout:()=>{}}, page);
 assert.equal(group.hidden, false);
 for (const [index, visible] of [[1,[2400,2700]],[2,[5024,5280,8000]],[0,[2400,2700,5024,5280,8000]]]) {
@@ -74,5 +78,12 @@ for (const [index, visible] of [[1,[2400,2700]],[2,[5024,5280,8000]],[0,[2400,27
   assert.deepEqual(cards.filter(c=>!c.hidden).map(c=>c.dataset.storageWh), visible);
   assert.equal(status.textContent, visible.length + ' van 5 modellen');
   assert.deepEqual(buttons.filter(b=>b['aria-pressed']==='true'), [buttons[index]]);
+}
+for (const [compare, count] of [['small',2],['large',3],[undefined,5]]) {
+  const jump = {button:0, target:{closest:()=>({dataset:{compare}})}};
+  follow(jump);
+  assert.equal(cards.filter(c=>!c.hidden).length, count);
+  follow({...jump, ctrlKey:true, target:{closest:()=>({dataset:{compare:'other'}})}});
+  assert.equal(cards.filter(c=>!c.hidden).length, count);
 }
 console.log('Battery offer expiry and capacity checks passed');
