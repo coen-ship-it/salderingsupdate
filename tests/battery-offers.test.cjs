@@ -3,7 +3,7 @@ const {refresh, install} = require('../assets/battery-offers.js');
 const expiry = '2026-11-21T00:00:00+01:00';
 function section(value) { return {hidden:true, getAttribute:()=>value}; }
 const valid = section(expiry), invalid = section('not-a-date');
-const doc = {querySelectorAll:()=>[valid, invalid]};
+const doc = {querySelectorAll:sel=>sel === "[data-offer-until]" ? [valid, invalid] : []};
 assert.equal(refresh(doc, Date.parse('2026-11-20T22:59:59Z')), Date.parse(expiry));
 assert.equal(valid.hidden, false);
 assert.equal(invalid.hidden, true);
@@ -55,4 +55,24 @@ try {
   install(win,doc);
   assert.equal(scrolled,1,'Never scroll to an expired hidden section');
 } finally { Date.now = oldNow; }
-console.log('Battery offer expiry checks passed');
+// The capacity choice must survive price expiry. No external link is triggered.
+const status = {};
+const buttons = ['all', 'small', 'large'].map(capacity => ({
+  dataset: {capacity},
+  setAttribute(name, state) { this[name] = state; },
+  addEventListener(name, fn) { this[name] = fn; }
+}));
+const group = {hidden:true, querySelectorAll:()=>buttons, querySelector:()=>status};
+const cards = [2400,2700,5024,5280,8000].map(storageWh=>({dataset:{storageWh}}));
+const panel = {querySelector:()=>group, querySelectorAll:()=>cards};
+const page = {querySelectorAll:sel=>sel === '.battery-deals' ? [panel] : [price]};
+install({setTimeout:()=>{}}, page);
+assert.equal(group.hidden, false);
+for (const [index, visible] of [[1,[2400,2700]],[2,[5024,5280,8000]],[0,[2400,2700,5024,5280,8000]]]) {
+  buttons[index].click();
+  refresh(page, Infinity);
+  assert.deepEqual(cards.filter(c=>!c.hidden).map(c=>c.dataset.storageWh), visible);
+  assert.equal(status.textContent, visible.length + ' van 5 modellen');
+  assert.deepEqual(buttons.filter(b=>b['aria-pressed']==='true'), [buttons[index]]);
+}
+console.log('Battery offer expiry and capacity checks passed');
