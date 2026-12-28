@@ -9,7 +9,32 @@
     });
     return next;
   }
+  function enableFilters(section) {
+    var group = section.querySelector(".deal-filters");
+    if (!group) return;
+    var buttons = group.querySelectorAll("button[data-capacity]");
+    var cards = section.querySelectorAll("[data-storage-wh]");
+    function select(active) {
+      var choice = active.dataset.capacity;
+      var count = 0;
+      cards.forEach(function (card) {
+        var wh = Number(card.dataset.storageWh);
+        card.hidden = (choice === "small" && wh >= 3000) || (choice === "large" && wh < 5000);
+        if (!card.hidden) count++;
+      });
+      buttons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button === active));
+      });
+      group.querySelector("[role=status]").textContent = count + " van " + cards.length + " modellen";
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () { select(button); });
+    });
+    select(buttons[0]);
+    group.hidden = false;
+  }
   function install(win, doc) {
+    doc.querySelectorAll(".battery-deals").forEach(enableFilters);
     function update() {
       var now = Date.now();
       var next = refresh(doc, now);

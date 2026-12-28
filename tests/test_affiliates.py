@@ -9,7 +9,7 @@ from tools.upgrade_affiliate_links import rewrite_links
 class AffiliateLinksTest(unittest.TestCase):
     def test_expired_coupon_copy_does_not_hide_buy_routes_or_disclosure(self):
         from html.parser import HTMLParser
-        from tools.sync_battery_offers import render, CODE_UNTIL, STREAM_CODE_UNTIL, PRICE_UNTIL
+        from tools.sync_battery_offers import render, CODE_UNTIL, STREAM_CODE_UNTIL, PRICE_UNTIL, SPECIAL_UNTIL
 
         class ExpiryParser(HTMLParser):
             def __init__(self):
@@ -17,6 +17,7 @@ class AffiliateLinksTest(unittest.TestCase):
                 self.stack = []
                 self.coupons = []
                 self.stream_coupons = []
+                self.special = []
                 self.prices = []
                 self.buttons = []
                 self.disclosure = []
@@ -38,6 +39,8 @@ class AffiliateLinksTest(unittest.TestCase):
             def handle_data(self, data):
                 if 'KQ135' in data:
                     self.coupons.append(self.expiries())
+                if 'AFFSPECIAL8' in data:
+                    self.special.append(self.expiries())
                 if 'AFFSTREAM5%' in data:
                     self.stream_coupons.append(self.expiries())
                 if '€' in data:
@@ -50,6 +53,7 @@ class AffiliateLinksTest(unittest.TestCase):
             parser.feed(render('thuisbatterijen', compact))
             self.assertEqual(parser.coupons, [[CODE_UNTIL]])
             self.assertEqual(parser.stream_coupons, [[STREAM_CODE_UNTIL]])
+            self.assertEqual(parser.special, [[SPECIAL_UNTIL]])
             self.assertEqual(parser.buttons, [[]] * 5)
             self.assertEqual(parser.disclosure, [[]])
             self.assertGreaterEqual(len(parser.prices), 6)
