@@ -46,6 +46,53 @@
     };
   }
 
+  // Static links (including copied URLs and link previews) keep their original
+  // placement. A UI activation is a signal, not proof of a person or a sale.
+  function activationRef(data) {
+    var ref = data.link_id;
+    if (ref === "unlabelled" || ref.startsWith("ui-")) return null;
+    // Keep both the page and the placement readable in Awin's 50-character report.
+    if (data.affiliate_network === "awin" && ref.length > 47) {
+      var split = ref.indexOf("__");
+      if (split < 0) return null;
+      var page = ref.slice(0, split);
+      var placement = ref.slice(split + 2);
+      var names = {
+        "energiecontract-zonder-terugleverkosten-2027": "zonder-kosten",
+        "zonnepanelen-offerte-2027": "offerte-zon",
+        "salderingsregeling-stopt-1-januari-2027": "salderen-stopt",
+        "afbouwplan-van-tafel-politieke-beslissing": "afbouwplan",
+        "redelijke-terugleververgoeding-acm": "vergoeding-acm",
+        "terugleververgoeding-verplicht-rechten": "vergoeding-rechten",
+        "terugleververgoeding-2026-vergelijking": "vergoeding-2026",
+        "dynamisch-vast-contract-zonnepanelen": "dynamisch-vast",
+        "impact-saldering-berekenen-hoeveel-verlies-ik": "impact",
+        "subsidie-thuisbatterij-2027-overzicht": "subsidie-accu-2027",
+        "zonnepanelen-rendabel-na-2027": "rendabel-zon"
+      };
+      page = Object.prototype.hasOwnProperty.call(names, page) ? names[page] : page.slice(0, 24);
+      ref = page + "__" + placement.slice(0, 45 - page.length);
+    }
+    return "ui-" + ref;
+  }
+
+  function markActivation(win, anchor, data) {
+    var ref = activationRef(data);
+    if (!ref || !anchor.relList || !anchor.relList.contains("sponsored")) return;
+    var original = anchor.getAttribute("href");
+    var key = data.affiliate_network === "awin" ? "clickref" : "ws";
+    var pattern = new RegExp("([?&]" + key + "=)([A-Za-z0-9._-]+)(?=&|$)");
+    var marked = original.replace(pattern, function (match, prefix, value) {
+      return value === data.link_id ? prefix + ref : match;
+    });
+    if (marked === original) return;
+    // Native navigation uses the activated URL. Never initiate a request here.
+    anchor.setAttribute("href", marked);
+    win.setTimeout(function () {
+      if (anchor.getAttribute("href") === marked) anchor.setAttribute("href", original);
+    }, 0);
+  }
+
   function install(win, doc, partners) {
     if (!isProduction(win)) return;
     if (win.__salderingsAffiliateTracking) return;
@@ -56,7 +103,14 @@
       if (event.type === "auxclick" && event.button !== 1) return;
       var anchor = event.target && event.target.closest && event.target.closest("a[href]");
       if (!anchor) return;
+      if (anchor.getAttribute && anchor.getAttribute("href") === "#tijdelijke-batterijprijzen") {
+        if (typeof win.gtag === "function") {
+          try { win.gtag("event", "battery_compare_open"); } catch (_) { /* Optional. */ }
+        }
+        return;
+      }
       var data = describe(anchor.href, partners);
+      if (data) markActivation(win, anchor, data);
       if (!data || typeof win.gtag !== "function") return;
       // Leave navigation untouched; a blocked tag must not block an affiliate link.
       try { win.gtag("event", "affiliate_click", data); } catch (_) { /* Analytics is optional. */ }

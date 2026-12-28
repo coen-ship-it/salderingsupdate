@@ -68,4 +68,58 @@ assert.deepEqual(uses.at(-1), ['event', 'calculator_used', {calculator_name: 'fl
 assert.equal(trackCalculator(calculatorWin, 'arbitrary-private-input'), false);
 assert.equal(trackCalculator({location: {hostname: 'salderingsupdate.nl'}}, 'home'), false);
 assert.equal(trackCalculator({location: {hostname: 'salderingsupdate.nl'}, gtag: () => { throw new Error('blocked'); }}, 'home'), false);
-console.log('Affiliate classification, privacy, click handling and production-only tracking passed.');
+// Local simulation only. Never fetch the partner URLs.
+const root = path.join(__dirname, '..');
+const pages = [root, path.join(root, 'articles')].flatMap(dir =>
+  fs.readdirSync(dir).filter(f=>f.endsWith('.html')).map(f=>path.join(dir, f)));
+const timers = [];
+const refs = new Map();
+win.setTimeout = fn=>timers.push(fn);
+win.gtag = (...args)=>calls.push(args);
+anchor.relList = {contains:token=>token==='sponsored'};
+anchor.getAttribute = key=>anchor[key];
+anchor.setAttribute = (key, value)=>{anchor[key]=value;};
+let total = 0;
+for (const file of pages) {
+  const html = fs.readFileSync(file, 'utf8');
+  for (const [tag] of html.matchAll(/<a\s[^>]*>/gi)) {
+    const href = tag.match(/href="([^"]+)"/)?.[1].replace(/&amp;/g, '&');
+    if (!href || !/[?&](awinaffid|wi)=/.test(href)) continue;
+    assert.match(tag, /rel="[^"]*sponsored/);
+    const data = describe(href, partners);
+    assert.ok(data, path.basename(file));
+    anchor.href = href;
+    const callsBefore = calls.length;
+    callbacks.click({...click, isTrusted:false});
+    callbacks.click({...click, defaultPrevented:true});
+    assert.equal(anchor.href, href);
+    assert.equal(timers.length, 0);
+    callbacks.click(click);
+    assert.equal(calls.length, callsBefore + 1);
+    assert.equal(calls.at(-1)[2].link_id, data.link_id);
+    const key = data.affiliate_network === 'awin' ? 'clickref' : 'ws';
+    const ref = new URL(anchor.href).searchParams.get(key);
+    assert.match(ref, /^ui-[a-zA-Z0-9._-]+$/);
+    assert.ok(ref.length <= (key === 'clickref' ? 50 : 100));
+    assert.equal(anchor.href.replace(key + '=' + ref, key + '=' + data.link_id), href);
+    const unique = [key, data.affiliate_campaign, ref].join(':');
+    assert.ok(!refs.has(unique) || refs.get(unique) === data.link_id, unique);
+    refs.set(unique, data.link_id);
+    timers.shift()();
+    assert.equal(anchor.href, href);
+    total++;
+  }
+}
+assert.ok(total > 0);
+anchor.href = '#tijdelijke-batterijprijzen';
+callbacks.click(click);
+assert.deepEqual(calls.at(-1), ['event', 'battery_compare_open']);
+assert.equal(timers.length, 0);
+win.gtag = undefined;
+anchor.href = daisy;
+callbacks.auxclick({...click, type:'auxclick', button:1});
+assert.ok(anchor.href.includes('&ws=ui-contracten__dynamisch-frank'));
+anchor.href = awin;
+timers.shift()();
+assert.equal(anchor.href, awin, 'Do not undo a later calculator update');
+console.log(total + ' affiliate links checked offline, including privacy, attribution and native navigation.');
