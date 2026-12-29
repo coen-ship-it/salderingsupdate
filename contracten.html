@@ -72,23 +72,19 @@
         .comparison-widget-section{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--sun);padding:1.5rem;margin-bottom:2rem}
         .comparison-widget-head{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;margin-bottom:1rem}
         .comparison-widget-kicker{display:block;margin-bottom:.35rem;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--sun)}
-        .comparison-widget-head h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;line-height:1.25;color:var(--black);margin-bottom:.35rem}
+        .comparison-widget-head h2{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;line-height:1.25;color:var(--black);margin-bottom:.35rem}
         .comparison-widget-head p{font-size:.88rem;color:var(--mid);line-height:1.55;max-width:62ch}
         .comparison-widget-note{font-size:.72rem;color:var(--muted);line-height:1.45;border-left:2px solid var(--rule);padding-left:1rem;max-width:270px}
-        .comparison-widget-links{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1rem}
+        .comparison-widget-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.85rem}
         .comparison-widget-link{display:inline-block;background:var(--black);color:var(--white);padding:.65rem 1rem;font-size:.8rem;font-weight:700;transition:opacity .15s}
         .comparison-widget-link:hover{opacity:.82}
-        .intent-guide{background:var(--black);color:var(--white);border-top:3px solid var(--sun);padding:1.5rem;margin-bottom:1.5rem}
-        .intent-guide h2{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.25;margin-bottom:.4rem}
-        .intent-guide-intro{max-width:72ch;color:rgba(255,255,255,.7);font-size:.9rem;margin-bottom:1rem}
-        .intent-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid rgba(255,255,255,.16)}
-        .intent-copy strong{display:block;font-size:.94rem;margin-bottom:.15rem}
-        .intent-copy span{display:block;color:rgba(255,255,255,.62);font-size:.8rem;line-height:1.45}
-        .intent-cta{display:inline-block;min-width:220px;background:var(--sun);color:var(--black);padding:.7rem 1rem;text-align:center;font-size:.8rem;font-weight:700}
-        .intent-cta:hover{opacity:.86}
-        .intent-note{font-size:.68rem;color:rgba(255,255,255,.45);line-height:1.45;margin-top:.75rem}
-        .daisycon-widget-wrap{background:var(--cream);border:1px solid var(--rule);padding:1rem;overflow-x:auto}
-        .daisycon-widget-wrap .dc-energy-tool{min-width:500px}
+        .intent-guide{padding:1.35rem}
+        .intent-guide h2{font:800 clamp(1.35rem,2.4vw,1.8rem)/1.2 'Playfair Display',Georgia,serif}
+        .contract-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+        .intent-copy strong,.intent-copy span{display:block}
+        .intent-copy span{margin:.4rem 0 0}
+        .daisycon-widget-wrap{min-width:0;max-width:100%;overflow-x:auto}
+        .daisycon-widget-wrap .dc-energy-tool{width:100%;min-width:0}
         .fact-rows{display:flex;flex-direction:column;gap:0}
         .fact-row{display:flex;justify-content:space-between;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--rule);font-size:.82rem;gap:1rem}
         .fact-row:last-child{border-bottom:none}
@@ -111,10 +107,7 @@
         }
         @media(max-width:600px){
             .stream-article{grid-template-columns:1fr}
-            .intent-row{grid-template-columns:1fr}
-            .intent-cta{width:100%;min-width:0}
             .comparison-widget-section{padding:1.2rem}
-            .daisycon-widget-wrap{padding:.75rem}
             .stream-date{writing-mode:horizontal-tb;transform:none}
 
         }
@@ -163,6 +156,52 @@
 <link rel="stylesheet" href="/assets/wegwijzer.css">
 <link rel="stylesheet" href="/assets/jaarprijs.css">
 <script defer src="/assets/jaarprijs.js"></script>
+<style>
+.quick-routes{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-bottom:.75rem}
+.quick-routes a,.widget-alternative summary{font:650 .93rem/1.45 system-ui,sans-serif;color:var(--leaf);text-decoration:underline;text-underline-offset:.2rem;padding:.7rem 0;cursor:pointer}
+.quick-routes a span{display:inline-block;margin-left:.25em}
+.cat-hero + main.page-wrap{padding-top:.6rem}
+.page-wrap .contract-choices .intent-row{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;background:white;border-radius:10px;padding:1rem;border:1px solid #d5e0d9}
+.page-wrap .contract-choices .intent-cta{min-width:0;width:100%;padding:.83rem .55rem}
+.intent-cta span{margin-left:.3em}
+#energievergelijker,#leveranciers{scroll-margin-top:4.5rem}
+.comparison-widget-head .comparison-widget-kicker{font:700 .74rem/1.4 system-ui,sans-serif;color:var(--leaf)}
+.comparison-widget-head h2{color:var(--pine);font-size:1.5rem}
+.comparison-widget-head .comparison-widget-note,.widget-alternative p{font-size:.87rem;color:#40584f}
+.widget-alternative{margin-top:1rem}
+/* Bij het verkleinen kan de resultatenlijst de vorige schermbreedte behouden. */
+.daisycon-widget-wrap .wle-products{max-width:100%}
+@media(min-width:980px) and (max-height:780px){
+  .cat-hero{padding-block:1.05rem}
+  .cat-hero-inner{min-height:0;padding-right:21%;background-size:18% 100%}
+  .cat-hero h1{max-width:none;font-size:clamp(1.7rem,2.4vw,2.1rem);margin-bottom:.4rem}
+  .cat-hero p{max-width:80ch;font-size:1rem}
+  .cat-hero+main.page-wrap{padding-top:.25rem}
+  .quick-routes{margin-bottom:.35rem}
+  .intent-guide{padding:1rem}
+  .page-wrap .intent-note{margin:.35rem 0 .75rem}
+  .page-wrap .contract-choices .intent-row{gap:.65rem}
+}
+@media(max-width:890px){
+  .contract-choices{grid-template-columns:minmax(0,1fr);gap:0}
+  .page-wrap .contract-choices .intent-row{background:none;border:0;border-top:1px solid #cdded3;border-radius:0;padding:1rem 0;gap:.7rem}
+  .page-wrap .contract-choices .intent-row:last-child{padding-bottom:0}
+  .page-wrap .intent-copy span{margin-top:.15rem;line-height:1.4}
+}
+@media(max-width:680px){
+  .cat-hero{padding:1.1rem 1rem}
+  .cat-hero h1{font-size:clamp(1.45rem,6.6vw,1.8rem);margin-bottom:.55rem}
+  .cat-hero p{line-height:1.42}
+  .cat-hero+main.page-wrap{padding:.2rem 1rem 2rem}
+  .quick-routes{justify-content:space-between;gap:0 .4rem;margin-bottom:.2rem}
+  .quick-routes a{font-size:.82rem;min-height:44px}
+  .quick-routes a span{display:none}
+  .intent-guide{padding:1rem}
+  .page-wrap .intent-note{font-size:.82rem;line-height:1.4;margin:.5rem 0 .7rem}
+  .page-wrap .comparison-widget-section{margin-inline:-1rem;border-inline:0;border-radius:0;padding:1.2rem 0}
+  .comparison-widget-head,.widget-alternative{margin-inline:1rem}
+}
+</style>
 </head>
 <body>
 <a href="#hoofdinhoud" class="skip-main">Direct naar de inhoud</a>
@@ -194,44 +233,44 @@
 
     <div id="hoofdinhoud" tabindex="-1" class="cat-hero">
         <div class="cat-hero-inner">
-            <span class="cat-hero-label">Contracten</span>
-            <h1>Energiecontract vergelijken 2027 met zonnepanelen</h1>
-            <p>Vergelijk niet alleen het stroomtarief. Met zonnepanelen bepalen ook terugleververgoeding, terugleverkosten en uw verbruiksprofiel welk contract onderaan de streep het voordeligst is.</p>
+            <span class="cat-hero-label">Stroom na salderen · 2027</span>
+            <h1>Energiecontract vergelijken met zonnepanelen</h1>
+            <p>Pak uw jaarafrekening erbij. Vergelijk de jaarkosten bij dezelfde netafname en teruglevering.</p>
         </div>
     </div>
 
     <main class="page-wrap">
-        <nav class="route-links" aria-label="Contracten vergelijken">
-            <a href="#keuzehulp-title">Kies een vergelijker</a>
-            <a href="#leveranciers">Direct naar leveranciers</a>
-            <a href="#jaarprijs">Bereken het jaarverschil</a>
-            <a href="#contract-uitleg">Uitleg bij uw jaarafrekening</a>
+        <nav class="quick-routes" aria-label="Contracten vergelijken">
+            <a href="#energievergelijker">Op postcode <span aria-hidden="true">↓</span></a>
+            <a href="#jaarprijs">Zelf rekenen <span aria-hidden="true">↓</span></a>
+            <a href="#leveranciers">Leveranciers <span aria-hidden="true">↓</span></a>
         </nav>
 
         <section class="intent-guide" aria-labelledby="keuzehulp-title">
-            <h2 id="keuzehulp-title">Kies de vergelijking die bij uw situatie past</h2>
-            <p class="intent-guide-intro">Vul bij elke vergelijker uw echte jaarverbruik en teruglevering in. Dan ziet u de totale jaarkosten in plaats van alleen een aantrekkelijk stroomtarief.</p>
-            <p class="intent-note">Advertentie: bij een overstap via deze links ontvangen wij mogelijk een vergoeding. Dit kost u niets extra en verandert de getoonde uitleg niet.</p>
-            <div class="intent-row">
-                <div class="intent-copy">
-                    <strong>Ik heb zonnepanelen en wil de laagste totale jaarkosten</strong>
-                    <span>Vergelijk levering, terugleververgoeding en vaste kosten in één berekening.</span>
+            <h2 id="keuzehulp-title">Wat wilt u vergelijken?</h2>
+            <p class="intent-note"><strong>Advertentie</strong> · Bij een overstap via deze links kunnen we commissie ontvangen. U betaalt niets extra.</p>
+            <div class="contract-choices">
+                <div class="intent-row">
+                    <div class="intent-copy">
+                        <strong>Stroom met zonnepanelen</strong>
+                        <span>Vergelijk wat u voor stroom betaalt en voor teruglevering ontvangt.</span>
+                    </div>
+                    <a class="intent-cta" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__keuze-zonnepanelen&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen" target="_blank" rel="sponsored nofollow noopener">Vergelijk bij Energiekiezer <span aria-hidden="true">↗</span></a>
                 </div>
-                <a class="intent-cta" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__keuze-zonnepanelen&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen" target="_blank" rel="sponsored nofollow noopener">Vergelijk voor zonnepanelen</a>
-            </div>
-            <div class="intent-row">
-                <div class="intent-copy">
-                    <strong>Ik lever veel terug en wil terugleverkosten vermijden</strong>
-                    <span>Bekijk aanbieders die geen aparte terugleverkosten rekenen en controleer de voorwaarden.</span>
+                <div class="intent-row">
+                    <div class="intent-copy">
+                        <strong>Zonder terugleverkosten</strong>
+                        <span>Check of een hoger stroomtarief het voordeel tenietdoet.</span>
+                    </div>
+                    <a class="intent-cta" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__keuze-zonder-terugleverkosten&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen%2Fzonder-terugleverkosten" target="_blank" rel="sponsored nofollow noopener">Bekijk bij Energiekiezer <span aria-hidden="true">↗</span></a>
                 </div>
-                <a class="intent-cta" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__keuze-zonder-terugleverkosten&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen%2Fzonder-terugleverkosten" target="_blank" rel="sponsored nofollow noopener">Zonder terugleverkosten</a>
-            </div>
-            <div class="intent-row">
-                <div class="intent-copy">
-                    <strong>Ik wil vast, variabel en dynamisch breed vergelijken</strong>
-                    <span>Gebruik uw postcode, verbruik en opwek om actuele contracten naast elkaar te zetten.</span>
+                <div class="intent-row">
+                    <div class="intent-copy">
+                        <strong>Vast, variabel of dynamisch</strong>
+                        <span>Vergelijk looptijden en kijk wanneer uw stroomprijs verandert.</span>
+                    </div>
+                    <a class="intent-cta" href="https://www.awin1.com/cread.php?awinmid=8520&amp;awinaffid=2848379&amp;clickref=contracten__keuze-alle-contracten&amp;ued=https%3A%2F%2Fwww.gaslicht.com%2Fenergievergelijken" target="_blank" rel="sponsored nofollow noopener">Vergelijk bij Gaslicht <span aria-hidden="true">↗</span></a>
                 </div>
-                <a class="intent-cta" href="https://www.awin1.com/cread.php?awinmid=8520&amp;awinaffid=2848379&amp;clickref=contracten__keuze-alle-contracten&amp;ued=https%3A%2F%2Fwww.gaslicht.com%2Fenergievergelijken" target="_blank" rel="sponsored nofollow noopener">Vergelijk alle contracten</a>
             </div>
         </section>
 
@@ -268,19 +307,23 @@
             <div class="comparison-widget-head">
                 <div>
                     <span class="comparison-widget-kicker">Daisycon Energievergelijker</span>
-                    <h3 id="energievergelijker-title">Vergelijk actuele energiecontracten voor na het salderen</h3>
-                    <p>Gebruik de vergelijker om tarieven, acties en voorwaarden naast elkaar te zetten. Let bij zonnepanelen vooral op terugleververgoeding, vaste kosten en regels rond teruglevering.</p>
+                    <h2 id="energievergelijker-title">Vergelijk op uw postcode</h2>
+                    <p>Vink <strong>Zonnepanelen</strong> aan en vul uw eigen verbruik in. Controleer de looptijdfilters als u ook andere contracten wilt zien.</p>
                 </div>
-                <p class="comparison-widget-note">Affiliate tool: bij een overstap via de vergelijker ontvangen wij mogelijk commissie. Dit kost u niets extra.</p>
-            </div>
-            <div class="comparison-widget-links" aria-label="Snelle contractvergelijkingen">
-                <a class="comparison-widget-link" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__widget-zonnepanelen&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen" target="_blank" rel="sponsored nofollow noopener">Contracten voor zonnepanelen</a>
-                <a class="comparison-widget-link" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__widget-zonder-terugleverkosten&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen%2Fzonder-terugleverkosten" target="_blank" rel="sponsored nofollow noopener">Zonder terugleverkosten</a>
+                <p class="comparison-widget-note"><strong>Advertentie</strong> · U vult uw gegevens in bij Daisycon. Bij een overstap kunnen we commissie ontvangen.</p>
             </div>
             <div class="daisycon-widget-wrap">
                 <script type="text/javascript" src="https://daisycon.tools/energy-nl/app.js"></script>
                 <div class="dc-tool dc-energy-tool" data-config='{"mediaId":419918,"locale":"nl-NL"}'></div>
             </div>
+            <details class="widget-alternative">
+                <summary>Laadt het formulier niet? Vergelijk bij Energiekiezer</summary>
+                <p>Advertentie · Ook via deze links kunnen we bij een overstap commissie ontvangen.</p>
+                <div class="comparison-widget-links" aria-label="Snelle contractvergelijkingen">
+                    <a class="comparison-widget-link" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__widget-zonnepanelen&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen" target="_blank" rel="sponsored nofollow noopener">Zonnepanelen bij Energiekiezer <span aria-hidden="true">↗</span></a>
+                    <a class="comparison-widget-link" href="https://www.awin1.com/cread.php?awinmid=68288&amp;awinaffid=2848379&amp;clickref=contracten__widget-zonder-terugleverkosten&amp;ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen%2Fzonder-terugleverkosten" target="_blank" rel="sponsored nofollow noopener">Zonder terugleverkosten bij Energiekiezer <span aria-hidden="true">↗</span></a>
+                </div>
+            </details>
         </section>
 
         <div class="content-grid">

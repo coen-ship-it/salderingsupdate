@@ -111,6 +111,15 @@ for (const file of pages) {
   }
 }
 assert.ok(total > 0);
+anchor.href = "#energievergelijker";
+const beforeTool = calls.length;
+callbacks.click({...click, isTrusted:false});
+callbacks.click({...click, defaultPrevented:true});
+assert.equal(calls.length, beforeTool);
+callbacks.click(click);
+assert.deepEqual(calls.at(-1), ["event", "energy_tool_open"]);
+assert.equal(calls.length, beforeTool + 1);
+assert.equal(anchor.href, "#energievergelijker");
 anchor.href = '#tijdelijke-batterijprijzen';
 callbacks.click(click);
 assert.deepEqual(calls.at(-1), ['event', 'battery_compare_open']);
