@@ -123,3 +123,49 @@ anchor.href = awin;
 timers.shift()();
 assert.equal(anchor.href, awin, 'Do not undo a later calculator update');
 console.log(total + ' affiliate links checked offline, including privacy, attribution and native navigation.');
+
+win.gtag = (...args) => calls.push(args);
+const routes = [];
+const bolIds = new Set();
+for (const file of pages) {
+  win.location.pathname = path.basename(file) === "index.html" ? "/" : "/" + path.basename(file, ".html");
+  for (const [tag] of fs.readFileSync(file, "utf8").matchAll(/<a\s[^>]*>/gi)) {
+    const href = tag.match(/href="([^"]+)"/)?.[1].replace(/&amp;/g, "&");
+    const route = tag.match(/data-contract-route="([^"]+)"/)?.[1];
+    const menu = win.location.pathname === "/" && href === "/contracten" && !route;
+    if (!menu && !route && !href?.startsWith("https://partner.bol.com/")) continue;
+    anchor.href = href;
+    anchor["data-contract-route"] = route;
+    const before = calls.length;
+    callbacks.click({...click, isTrusted:false});
+    callbacks.click({...click, defaultPrevented:true});
+    callbacks.click(click);
+    assert.equal(calls.length, before + 1);
+    assert.equal(anchor.href, href);
+    assert.equal(timers.length, 0);
+    if (menu || route) {
+      assert.deepEqual(calls.at(-1), ["event", "contract_open_" + (route || "menu")]);
+      routes.push(route || "menu");
+      anchor.href = "https://example.org/contracten";
+      callbacks.click(click);
+      assert.equal(calls.length, before + 1);
+    } else {
+      const [,event,data] = calls.at(-1);
+      assert.equal(event, "affiliate_click");
+      assert.equal(data.affiliate_network, "bol");
+      assert.ok(!JSON.stringify(data).includes("searchtext"));
+      bolIds.add(data.link_id);
+      const page = win.location.pathname;
+      assert.deepEqual(describe(href, partners, page + ".html"), data);
+      assert.equal(describe(href, partners, "/unknown"), null);
+      for (const fake of [href.replace("1514604","111"),href.replace("name=","name=private"),href.replace("www.bol.com","example.com")]) {
+        assert.equal(describe(fake, partners, page), null);
+      }
+    }
+  }
+}
+assert.deepEqual(routes.sort(), ["calculation","example","hero","menu","result","subsidy"]);
+assert.equal(bolIds.size,5);
+assert.equal(trackCalculator(calculatorWin,"jaarprijs"),true);
+assert.equal(trackCalculator(calculatorWin,"jaarprijs"),false);
+console.log("Six contract links and five bol links verified offline.");
