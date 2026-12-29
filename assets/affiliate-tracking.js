@@ -122,17 +122,18 @@
       if (event.type === "auxclick" && event.button !== 1) return;
       var anchor = event.target && event.target.closest && event.target.closest("a[href]");
       if (!anchor) return;
-      if (anchor.getAttribute && anchor.getAttribute("href") === "#tijdelijke-batterijprijzen") {
+      var href = anchor.getAttribute && anchor.getAttribute("href");
+      if (href === "#tijdelijke-batterijprijzen" || href === "#energievergelijker") {
         if (typeof win.gtag === "function") {
-          try { win.gtag("event", "battery_compare_open"); } catch (_) { /* Optional. */ }
+          try { win.gtag("event", href === "#energievergelijker" ? "energy_tool_open" : "battery_compare_open"); } catch (_) { /* Optional. */ }
         }
         return;
       }
       var route = anchor.getAttribute && anchor.getAttribute("data-contract-route");
       if (!route && ["/", "/index.html"].includes(win.location.pathname) &&
-          anchor.getAttribute && anchor.getAttribute("href") === "/contracten") route = "menu";
+          href === "/contracten") route = "menu";
       if (["hero", "menu", "result", "calculation", "example", "subsidy"].includes(route) &&
-          /^\/contracten(?:#(?:jaarprijs|keuzehulp-title))?$/.test(anchor.getAttribute("href"))) {
+          /^\/contracten(?:#(?:jaarprijs|keuzehulp-title))?$/.test(href)) {
         if (typeof win.gtag === "function") {
           try { win.gtag("event", "contract_open_" + route); } catch (_) { /* Optional. */ }
         }
