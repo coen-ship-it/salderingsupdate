@@ -228,10 +228,6 @@
         .result-rec-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:.45rem;line-height:1.3}
         .result-rec-text{font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:.9rem}
         .rec-btns{display:flex;gap:.5rem;flex-wrap:wrap}
-        .rec-btn-p{background:var(--sun);color:var(--black);padding:9px 14px;font-size:.75rem;font-weight:700;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;transition:opacity .15s;display:inline-block}
-        .rec-btn-p:hover{opacity:.85}
-        .rec-btn-s{background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.3);padding:9px 14px;font-size:.75rem;font-weight:600;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;transition:all .15s;display:inline-block}
-        .rec-btn-s:hover{border-color:rgba(255,255,255,.7);color:var(--white)}
         .rec-aff-block{margin-top:.85rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.15)}
         .rec-aff-label{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:.5rem}
         .rec-aff-btns{display:flex;gap:.45rem;flex-wrap:wrap}
@@ -303,11 +299,11 @@
       <div class="sun-cover">
         <div>
           <p class="sun-date">Einde salderingsregeling · 1 januari 2027</p>
-          <h1 id="home-title">Wat verandert er voor uw zonnestroom?</h1>
-          <p>Vanaf 2027 kunt u teruggeleverde stroom niet meer wegstrepen tegen stroom die u afneemt. U krijgt er wel een vergoeding voor. Wat scheelt dat op uw jaarrekening?</p>
+          <h1 id="home-title">Welk energiecontract past bij uw zonnepanelen?</h1>
+          <p>Vanaf 2027 vervalt salderen. Wat u per jaar betaalt, hangt ook af van de vergoeding voor uw zonnestroom en de kosten van terugleveren.</p>
           <div class="sun-actions">
+            <a href="/contracten" data-contract-route="hero">Vergelijk energiecontracten <span aria-hidden="true">→</span></a>
             <a href="#calculator">Bereken uw verschil <span aria-hidden="true">↓</span></a>
-            <a href="/contracten">Vergelijk contracten <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <img src="/assets/zonnedak.svg" width="600" height="394" alt="" fetchpriority="high">
@@ -374,7 +370,11 @@
               <span class="result-rec-tag">Uw volgende stap</span>
               <div class="result-rec-title" id="rec-title">—</div>
               <div class="result-rec-text" id="rec-text">—</div>
-              <div class="rec-btns" id="rec-btns"></div>
+              <a href="/contracten#keuzehulp-title" class="rec-btn-p" data-contract-route="result">Vergelijk energiecontracten <span aria-hidden="true">→</span></a>
+              <div class="rec-btns">
+                <a href="/contracten#jaarprijs" data-contract-route="calculation">Reken met twee voorbeelden</a>
+                <a href="/articles/2026-04-09-impact-saldering-berekenen-hoeveel-verlies-ik">Uitleg bij uw berekening</a>
+              </div>
               <div class="rec-aff-block" id="rec-aff-block" style="display:none">
                 <div class="rec-aff-label">Advertentie · Vergelijk met uw jaargegevens</div>
                 <div class="rec-aff-btns" id="rec-affs"></div>
@@ -399,7 +399,7 @@
         <!-- Voor / Na vergelijking -->
         <div class="voor-na-grid">
           <div class="voor-blok">
-            <div class="vn-label groen">Nu — tot 1 jan 2027</div>
+            <div class="vn-label groen">Tot 1 jan 2027</div>
             <div class="vn-flow">
               <div class="vn-icon">☀️</div>
               <div class="vn-arrow">→</div>
@@ -452,7 +452,7 @@
         </div>
 
         <div class="uitleg-ctas">
-          <a href="#calculator" class="cta-primary">Bereken uw verschil &rarr;</a>
+          <a href="/contracten#jaarprijs" class="cta-primary" data-contract-route="example">Vergelijk twee voorbeeldcontracten &rarr;</a>
           <a href="/faq" class="cta-secondary">Veelgestelde vragen</a>
         </div>
         <p class="uitleg-source">Bron: <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/energie-thuis/salderingsregeling">Rijksoverheid: einde salderingsregeling en vergoeding vanaf 2027</a>. Een thuisbatterij is geen verplichte vervolgstap: <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/">Milieu Centraal beschrijft de kosten en onzekerheden</a>.</p>
@@ -757,11 +757,11 @@
             };
           }
 
-          function getRec(verlies) {
+          function getRec(kwh) {
+            var value = (kwh / 100).toLocaleString('nl-NL', {style:'currency', currency:'EUR'});
             return {
-              title: verlies < 150 ? 'Controleer uw contract en eigen gebruik' : 'Vergelijk uw contract op totale kosten',
-              text: 'Dit is een snelle schatting. De uitkomst bepaalt niet of een batterij rendabel is. Vergelijk uw contract en laat opslag afzonderlijk doorrekenen met uw verbruiksprofiel.',
-              btns: [['Uitleg bij uw berekening','/articles/2026-04-09-impact-saldering-berekenen-hoeveel-verlies-ik','s'],['Batterijtypen vergelijken','/thuisbatterijen','s']],
+              title: '1 cent per kWh scheelt hier ' + value + ' per jaar',
+              text: 'Een hogere vergoeding voor uw zonnestroom kan wegvallen tegen hogere vaste kosten of terugleverkosten.',
               affs: [
                 ['Energiekiezer &rarr;', 'https://www.awin1.com/cread.php?awinmid=68288&awinaffid=2848379&clickref=home-calculator__na-berekening-energiekiezer&ued=https%3A%2F%2Fwww.energiekiezer.nl%2Fenergie-vergelijken%2Fzonnepanelen'],
                 ['Gaslicht &rarr;', 'https://www.awin1.com/cread.php?awinmid=8520&awinaffid=2848379&clickref=home-calculator__na-berekening-gaslicht&ued=https%3A%2F%2Fwww.gaslicht.com%2Fenergievergelijken']
@@ -772,7 +772,7 @@
           function render() {
             if (!selectedPanels) return;
             var d   = calc(selectedPanels, currentTarief);
-            var rec = getRec(d.verlies);
+            var rec = getRec(d.terugkwh);
 
             document.getElementById('result-loss-val').textContent  = '€ ' + d.verlies.toLocaleString('nl-NL');
             document.getElementById('result-terug').textContent     = d.terugkwh.toLocaleString('nl-NL') + ' kWh';
@@ -780,11 +780,6 @@
             document.getElementById('result-toekomstig').textContent = '€ ' + d.naEur.toLocaleString('nl-NL');
             document.getElementById('rec-title').textContent        = rec.title;
             document.getElementById('rec-text').textContent         = rec.text;
-
-            var btnsEl = document.getElementById('rec-btns');
-            btnsEl.innerHTML = rec.btns.map(function(b){
-              return '<a href="' + b[1] + '" class="rec-btn-' + b[2] + '">' + b[0] + '</a>';
-            }).join('');
 
             var affBlock = document.getElementById('rec-aff-block');
             var affsEl   = document.getElementById('rec-affs');

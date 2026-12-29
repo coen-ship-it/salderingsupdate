@@ -6,7 +6,7 @@
   }
 
   function trackCalculator(win, name) {
-    if (!isProduction(win) || !["home", "impact-detail", "flevoland"].includes(name) || typeof win.gtag !== "function") return false;
+    if (!isProduction(win) || !["home", "impact-detail", "flevoland", "jaarprijs"].includes(name) || typeof win.gtag !== "function") return false;
     var measured = win.__salderingsCalculators || {};
     if (measured[name]) return false;
     try {
@@ -19,10 +19,28 @@
     }
   }
 
-  function describe(href, partners) {
+  function describeBol(url, path) {
+    var page = (path || "").replace(/(\.html|\/)$|^\//g, "");
+    var label = url.searchParams.get("name");
+    if (url.origin !== "https://partner.bol.com" || url.pathname !== "/click/click" ||
+        url.searchParams.get("s") !== "1514604" || url.searchParams.get("t") !== "url" ||
+        url.searchParams.get("p") !== "1" ||
+        !(url.searchParams.get("url") || "").startsWith("https://www.bol.com/nl/nl/s/?searchtext=")) return null;
+    if (page === "thuisbatterijen") {
+      if (!["energiemeter", "p1-meter", "slimme-stekker"].includes(label)) return null;
+    } else if (!["faq", "subsidies"].includes(page) || label !== "thuisbatterijen") return null;
+    return {
+      affiliate_partner: "bol", affiliate_network: "bol", affiliate_campaign: "1514604",
+      affiliate_placement: label, link_domain: "bol.com", link_id: page + "__" + label,
+      link_classes: "affiliate bol", outbound: true
+    };
+  }
+
+  function describe(href, partners, path) {
     var url;
     try { url = new URL(href); } catch (_) { return null; }
     if (url.protocol !== "https:") return null;
+    if (url.hostname === "partner.bol.com") return describeBol(url, path);
     var partner = partners.find(function (p) {
       var campaignKey = p.network === "awin" ? "awinmid" : "si";
       var publisherKey = p.network === "awin" ? "awinaffid" : "wi";
@@ -77,6 +95,7 @@
   }
 
   function markActivation(win, anchor, data) {
+    if (data.affiliate_network === "bol") return;
     var ref = activationRef(data);
     if (!ref || !anchor.relList || !anchor.relList.contains("sponsored")) return;
     var original = anchor.getAttribute("href");
@@ -109,7 +128,17 @@
         }
         return;
       }
-      var data = describe(anchor.href, partners);
+      var route = anchor.getAttribute && anchor.getAttribute("data-contract-route");
+      if (!route && ["/", "/index.html"].includes(win.location.pathname) &&
+          anchor.getAttribute && anchor.getAttribute("href") === "/contracten") route = "menu";
+      if (["hero", "menu", "result", "calculation", "example", "subsidy"].includes(route) &&
+          /^\/contracten(?:#(?:jaarprijs|keuzehulp-title))?$/.test(anchor.getAttribute("href"))) {
+        if (typeof win.gtag === "function") {
+          try { win.gtag("event", "contract_open_" + route); } catch (_) { /* Optional. */ }
+        }
+        return;
+      }
+      var data = describe(anchor.href, partners, win.location.pathname);
       if (data) markActivation(win, anchor, data);
       if (!data || typeof win.gtag !== "function") return;
       // Leave navigation untouched; a blocked tag must not block an affiliate link.

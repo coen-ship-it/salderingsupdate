@@ -161,6 +161,8 @@
 <script defer src="/assets/affiliate-config.js"></script>
 <script defer src="/assets/affiliate-tracking.js"></script>
 <link rel="stylesheet" href="/assets/wegwijzer.css">
+<link rel="stylesheet" href="/assets/jaarprijs.css">
+<script defer src="/assets/jaarprijs.js"></script>
 </head>
 <body>
 <a href="#hoofdinhoud" class="skip-main">Direct naar de inhoud</a>
@@ -202,7 +204,8 @@
         <nav class="route-links" aria-label="Contracten vergelijken">
             <a href="#keuzehulp-title">Kies een vergelijker</a>
             <a href="#leveranciers">Direct naar leveranciers</a>
-            <a href="#contract-uitleg">Zo berekent u de jaarprijs</a>
+            <a href="#jaarprijs">Bereken het jaarverschil</a>
+            <a href="#contract-uitleg">Uitleg bij uw jaarafrekening</a>
         </nav>
 
         <section class="intent-guide" aria-labelledby="keuzehulp-title">
@@ -232,6 +235,35 @@
             </div>
         </section>
 
+        <section class="annual" id="jaarprijs" aria-labelledby="annual-title">
+            <div>
+                <span class="annual-label">Rekenvoorbeeld 2027 · fictieve tarieven</span>
+                <h2 id="annual-title">Welk contract kost minder per jaar?</h2>
+                <p>Bij A betaalt u minder per kWh en krijgt u meer voor uw zonnestroom. Bij B betaalt u geen aparte terugleverkosten. Wat geeft de doorslag?</p>
+                <p id="annual-help">Vul de afname en teruglevering van uw jaarafrekening in, vóór saldering. Stroom die u zelf opwekt en meteen gebruikt, telt niet mee.</p>
+                <div class="annual-fields">
+                    <label>Netafname (kWh)<input id="annual-in" type="number" inputmode="numeric" min="0" max="99999" step="1" value="2000" required readonly aria-describedby="annual-help"></label>
+                    <label>Teruglevering (kWh)<input id="annual-out" type="number" inputmode="numeric" min="0" max="99999" step="1" value="1500" required readonly aria-describedby="annual-help"></label>
+                </div>
+                <noscript>Dit voorbeeld gebruikt 2.000 kWh afname en 1.500 kWh teruglevering. Met JavaScript kunt u die waarden aanpassen.</noscript>
+            </div>
+            <div class="annual-card">
+                <table aria-label="Stroomkosten in twee fictieve contracten">
+                    <thead><tr><th scope="col">Per jaar</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Stroom per kWh</th><td>€ 0,30</td><td>€ 0,32</td></tr>
+                        <tr><th scope="row">Vergoeding per kWh</th><td>€ 0,06</td><td>€ 0,04</td></tr>
+                        <tr><th scope="row">Vaste leveringskosten</th><td>€ 120</td><td>€ 96</td></tr>
+                        <tr><th scope="row">Terugleverkosten</th><td>€ 150</td><td>€ 0</td></tr>
+                    </tbody>
+                    <tfoot><tr><th scope="row">Totaal stroom</th><td id="annual-a">€ 780</td><td id="annual-b">€ 676</td></tr></tfoot>
+                </table>
+                <p role="status" id="annual-result">B is in dit voorbeeld € 104 per jaar goedkoper.</p>
+                <a href="#keuzehulp-title">Bekijk actuele aanbiedingen bij de vergelijkers <span aria-hidden="true">↑</span></a>
+            </div>
+            <p class="annual-note">Afname × stroomtarief + vaste kosten + terugleverkosten − teruglevering × vergoeding. De twee vaste jaarbedragen per contract blijven in dit voorbeeld gelijk. In een echt aanbod kunnen terugleverkosten afhangen van het aantal kWh. Gas, netbeheer, belastingvermindering en kortingen zijn buiten beschouwing gelaten.</p>
+        </section>
+
         <section id="energievergelijker" class="comparison-widget-section" aria-labelledby="energievergelijker-title">
             <div class="comparison-widget-head">
                 <div>
@@ -255,7 +287,7 @@
             <div class="article-stream">
 
                 <section class="contract-prose" aria-labelledby="contract-uitleg">
-                    <p class="guide-note">Bijgewerkt op <time datetime="2026-12-07">7 december 2026</time>: de leveranciersvoorwaarden rond dubbele energiebelasting toegevoegd. Tarieven en aanbiedingen worden door de vergelijkers aangeleverd.</p>
+                    <p class="guide-note">Bijgewerkt op <time datetime="2026-12-29">29 december 2026</time> met een rekenvoorbeeld dat u zelf kunt aanpassen. Tarieven en aanbiedingen worden door de vergelijkers aangeleverd.</p>
                     <h2 id="contract-uitleg">Zo vergelijkt u een energiecontract voor 2027</h2>
                     <p>Een energiecontract vergelijken voor 2027 begint met uw jaarafrekening. Noteer hoeveel elektriciteit u uit het net afneemt, hoeveel u teruglevert en hoeveel gas u gebruikt. Heeft u zonnepanelen, vul dan bij de vergelijker ook de gevraagde gegevens over uw opwek in. Netafname, teruglevering en totale opwek zijn verschillende getallen. Uw omvormer meet productie; de slimme meter meet wat de woning van het net afneemt en naar het net stuurt. Door deze cijfers te verwisselen kan een aantrekkelijk aanbod voor uw woning heel anders uitpakken.</p>
                     <p>Gebruik bij alle aanbiedingen dezelfde uitgangspunten. Kies een realistische startdatum, contractduur en verwacht verbruik. Noteer apart of u binnenkort een elektrische auto, warmtepomp of thuisbatterij krijgt. Vergelijk eerst met uw huidige situatie en maak daarna een tweede scenario met die verandering. Zo ziet u welke besparing voortkomt uit het contract en welk deel afhankelijk is van een investering die u nog moet doen. Neem een welkomstkorting alleen mee als u daadwerkelijk aan de voorwaarden voldoet.</p>
@@ -292,7 +324,7 @@
 </aside>
                     <h2>Vergelijk totale jaarkosten, niet één tarief</h2>
                     <p>Maak een overzicht van stroominkoop, vaste leveringskosten, terugleverkosten, terugleververgoeding en eventuele korting. Voeg voor uw volledige rekening gas en overige vaste posten toe. Een laag leveringstarief kan samengaan met hoge vaste kosten. Een hoge terugleververgoeding kan minder gunstig zijn wanneer er tegenover die vergoeding een grote kostenpost staat. Controleer ook of een geadverteerde korting direct wordt uitgekeerd of pas na een volledig contractjaar.</p>
-                    <p><strong>Illustratief voorbeeld voor 2027:</strong> u neemt 2.000 kWh af en levert 1.500 kWh terug. Aanbod A rekent €0,30 per afgenomen kWh, €120 vaste levering en €150 terugleverkosten; de vergoeding is €0,06 per teruggeleverde kWh. Dat geeft €600 + €120 + €150 − €90 = €780. Aanbod B rekent €0,32, €96 vaste levering, geen aparte terugleverkosten en €0,04 vergoeding. Dat geeft €640 + €96 − €60 = €676. In dit fictieve voorbeeld is B €104 goedkoper, ondanks het hogere leveringstarief. Dit zijn geen actuele aanbiedingen en geen berekening van uw volledige energierekening.</p>
+                    <p><a href="#jaarprijs">Reken het verschil tussen twee voorbeeldcontracten uit</a> met uw eigen netafname en teruglevering.</p>
                     <h2>Een leverancier zonder terugleverkosten kiezen</h2>
                     <p>Een aanbod zonder aparte terugleverkosten kan aantrekkelijk zijn bij veel teruglevering. Controleer wel wat er gebeurt met de vergoeding, vaste leveringskosten en prijsopslag. Kijk of het voordeel geldt voor uw contractvorm en ingangsdatum. Een naam in een algemene lijst zegt minder dan het concrete aanbod dat u kunt afsluiten. Vergelijk daarom <a href="/energiecontract-zonder-terugleverkosten-2027">contracten zonder terugleverkosten voor 2027</a> en bekijk ook <a href="/terugleverkosten">hoe terugleverkosten worden berekend</a>.</p>
                     <h2>Wat als u een thuisbatterij heeft?</h2>
